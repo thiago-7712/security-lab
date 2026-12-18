@@ -44,3 +44,19 @@ Rulesets e proteção de branch exigem configuração administrativa no GitHub. 
 - CodeQL analisa padrões de vulnerabilidade no código Python.
 - Secret scanning e push protection devem ser ativados nas configurações de segurança do repositório, quando disponíveis.
 - Um scanner de segredos no histórico ainda é necessário; CodeQL não substitui essa verificação.
+
+## Workflows complementares
+
+- **Dependency Review**: executa em pull requests e bloqueia alterações que introduzam dependências com severidade moderada ou superior. Requer o Dependency Graph habilitado no repositório.
+- **Code Quality**: executa Ruff com regras essenciais de erros e problemas prováveis (E4, E7, E9, F) e publica no log o relatório de cobertura dos sete testes originais. A cobertura é informativa, sem percentual mínimo, enquanto a suíte adversarial ainda está em evolução.
+- **Gitleaks History Audit**: workflow manual (workflow_dispatch) que clona o histórico completo. Execute somente depois da decisão e conclusão da reescrita do histórico público. Até lá, o histórico antigo ainda contém versões pré-sanitização; não interprete um resultado de scan como autorização para manter esse histórico.
+
+## Configurações nativas que não são workflows
+
+Em **Settings → Code security and analysis**, habilitar, quando disponíveis:
+- Dependency graph.
+- Dependabot alerts e Dependabot security updates.
+- Secret scanning.
+- Push protection.
+
+Esses controles são configurações do GitHub e não podem ser ativados por um arquivo YAML de Actions. Confirme o estado na interface após habilitar.
