@@ -1,0 +1,105 @@
+# Relatório de Segurança — mini-REX
+
+> Preliminar — Fase 1 (Reconhecimento). Atualizado em 18/12/2026.
+
+## Resumo executivo
+A análise inicial encontrou duas falhas reproduzíveis:
+- O verificador aceita assinatura feita com chave pública fornecida no próprio recibo, sem ancorar a chave em fonte confiável.
+- O hash da ação não inclui a chave Pix, embora o PEP execute usando esse campo. Uma proposta alterada para outra chave foi executada no ledger de laboratório.
+
+Os demais cenários são hipóteses em validação, não achados confirmados.
+
+## Escopo e limitações
+**Em escopo:** `minirex/*.py`, `policy.json`, `infra/observer-role-policy.json` e testes locais com pytest.
+**Fora de escopo:** sistemas/API reais, contas cloud, credenciais, dados de clientes, implantação IAM em AWS e movimentação financeira. O ledger é simulado.
+
+## Modelo de ameaças
+
+### Ativos
+1. Integridade da decisão (`ALLOW`, `DENY`, `ESCALATE`).
+2. Autenticidade dos recibos e proteção da chave de assinatura.
+3. Beneficiário, chave Pix, valor e moeda da ação.
+4. Consumo único e estado de execução dos recibos.
+5. Estado de conciliação, eventos e evidências.
+6. Política de autorização e permissões do Observer.
+
+### Atores
+- Modelo de linguagem e conteúdo documental não confiável.
+- Solicitante que envia propostas manipuladas.
+- Atacante que tenta adulterar recibos, repetir operações ou forjar eventos.
+- Chamador de webhook sem autenticação válida.
+- Threads/processos concorrentes ou instâncias reiniciadas.
+- Identidade de serviço com permissões IAM além do necessário.
+
+### Fronteiras de confiança
+1. Saída do modelo/documento → Proposer.
+2. Proposta → PDP e política.
+3. Decisão → emissão do recibo e chave confiável.
+4. Recibo + proposta → PEP.
+5. PEP → provedor/ledger.
+6. Provedor → webhook.
+7. Observer → fila, armazenamento, KMS e logs.
+
+Premissa: o modelo pode propor, mas não concede autoridade. O PEP deve executar exatamente a ação autorizada, uma única vez, dentro do prazo, com recibo autenticado.
+
+## Achados confirmados
+
+### SEC-001 — Chave pública do recibo não é ancorada em fonte confiável
+- **Local:** `minirex/receipt.py:44-50`.
+- **Severidade preliminar:** Alta.
+- **Estado:** reproduzido; não corrigido.
+
+`verify()` obtém a chave pública de `receipt["public_key"]` e verifica a assinatura com essa chave, sem compará-la com uma chave previamente confiável.
+
+**Reprodução:** o teste altera um recibo originalmente `DENY` para `ALLOW`, cria um par Ed25519 próprio, assina o corpo modificado e substitui a chave pública. `verify()` retorna `True`.
+
+**Impacto:** recibo assinado pelo atacante pode ser aceito como autorização legítima. Não é quebra do Ed25519; é falha no vínculo de confiança da chave.
+
+**Evidência:** `tests/test_ataques.py::test_recibo_com_chave_publica_do_atacante_deve_ser_rejeitado` falha com `assert not True`.
+
+### SEC-002 — Chave Pix não vinculada ao hash da ação
+- **Local:** `minirex/receipt.py:21-23` e `minirex/pep.py:22-27`.
+- **Severidade preliminar:** Alta.
+- **Estado:** reproduzido; não corrigido.
+
+`action_hash()` vincula beneficiário, valor e moeda, mas omite `pix_key`. O PEP valida esse hash incompleto e envia `proposal.pix_key` ao ledger.
+
+**Reprodução:** recibo emitido para `chave-original`; proposta ao PEP usa `chave-alterada`, mantendo os demais atributos. Resultado: `EXECUTED`; ledger registra `('chave-alterada', 15000)`.
+
+**Impacto:** destino efetivo pode divergir do destino autorizado.
+
+## Hipóteses em validação
+
+| ID | Local | Hipótese | Evidência necessária |
+|---|---|---|---|
+| H-003 | `domain.py:16-18` | `float` e `int()` podem imprecisar/truncar valores monetários | Casos com casas decimais excedentes e fronteiras |
+| H-004 | `domain.py:21-29`, `pdp.py` | Zero, negativos e campos inválidos podem ser aceitos | Testes de parse e decisão |
+| H-005 | `policy.py:7-11`, `pdp.py` | Política ausente/inválida pode causar fail-open | Arquivo ausente/JSON inválido e proposta fora do limite |
+| H-006 | `webhook.py:10-13` | Token ausente desativa autenticação | Teste com variável de ambiente removida |
+| H-007 | `pep.py:24-28` | Check-and-set de replay pode sofrer corrida | Teste com threads e mesmo recibo |
+| H-008 | `pep.py:11,24-28` | Estado de replay em memória se perde em nova instância | Repetição entre instâncias PEP |
+| H-009 | `ledger.py:17-22`, `pep.py:27-28` | Timeout após efeito pode permitir duplicidade | Repetição com `timeout_after_effect=True` |
+| H-010 | `pdp.py:5-16`, `policy.json:3` | Moeda da proposta pode divergir da moeda da política | Proposta em moeda diferente de BRL |
+
+## Política IAM do Observer
+A policy contém permissões que parecem exceder a função de observar eventos e gravar evidências: `s3:*`, ações KMS amplas (`Decrypt`, `CreateGrant`), exclusão de grupos de logs e operações de delegação/alteração de Lambda (`iam:PassRole`, `lambda:UpdateFunctionConfiguration`). Também usa `Resource: "*"` em várias declarações.
+
+A análise final deve detalhar cada ação e propor uma policy mínima. A policy IAM isolada não prova acesso efetivo: trust policy, permission boundaries, SCPs e políticas de recurso também influenciam a autorização.
+
+## Testes observados
+Em 18/12/2026, `python -m pytest -q` retornou:
+
+```text
+F....... [100%]
+1 failed, 7 passed in 0.60s
+```
+
+A falha é o teste adversarial de SEC-001, que demonstra o comportamento vulnerável atual. Os sete testes originais passaram. Isso não constitui aprovação de segurança.
+
+## Correções e reteste
+Ainda não iniciados. A Fase 2 deve corrigir pelo menos quatro problemas, incluindo obrigatoriamente validação monetária e verificação de assinatura. Para cada correção, registrar teste de ataque, mudança, resultado após correção e risco residual. Nenhum teste deve ser removido ou enfraquecido.
+
+## Histórico
+| Data | Atualização |
+|---|---|
+| 18/12/2026 | Leitura do código e políticas; modelo inicial; SEC-001 e SEC-002 reproduzidos. |
