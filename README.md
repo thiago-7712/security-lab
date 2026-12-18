@@ -20,7 +20,7 @@ O repositório registra uma análise educacional e independente de uma implement
 | SEC-002 — chave Pix fora do hash da ação | Reproduzido |
 | Demais hipóteses | Em validação |
 | Correções da Fase 2 | Ainda não iniciadas |
-| Workflows complementares | PR #3 aberto; checks iniciais revisados |
+| Workflows complementares | Integrados à `main`; checks do PR passaram |
 | Hardening da branch principal | Ruleset encontrado; escopo e checks obrigatórios precisam de ajuste/validação |
 
 ### Evidências reproduzidas
@@ -99,13 +99,15 @@ Estado observado: 7 testes originais aprovados e 1 teste adversarial falhando in
 
 ## Automação e governança
 
-- GitHub Actions: baseline dos sete testes originais durante a Fase 1.
-- GitHub Actions: auditoria de dependências com `pip-audit`, também em pull requests.
+- GitHub Actions CI: baseline dos sete testes originais durante a Fase 1.
+- Dependency Audit: `pip-audit` em pull requests, pushes na `main`, agenda semanal e execução manual.
 - GitHub CodeQL: análise estática de segurança para Python.
+- Code Quality: Ruff e cobertura informativa da baseline.
+- Gitleaks History Audit: workflow manual; ainda não executado porque commits antigos contêm versões pré-sanitização.
 - Dependabot: atualizações semanais de dependências Python e Actions.
-- PR #3 propõe Code Quality (Ruff/cobertura informativa) e Gitleaks manual de histórico.
-- A GitHub Dependency Review Action foi testada, mas removida do PR após HTTP 403 na API Dependency Graph; `pip-audit` continua como controle de dependências.
-- Ruleset `protect-main` foi encontrado como ativo, mas a API indicou que a branch `main` ainda não aparece como protegida e não há checks obrigatórios configurados. Consulte [estado completo](docs/project-status.md) e [hardening do GitHub](docs/github-hardening.md).
+- A Dependency Review Action foi testada, mas removida após HTTP 403 na API Dependency Graph; `pip-audit` continua como controle de dependências em pull requests.
+
+O PR #3 foi integrado por squash em 18/12/2026. O ruleset `protect-main` foi encontrado como ativo, mas a API indicou que a branch `main` ainda não aparece como protegida e não há checks obrigatórios configurados. Consulte [estado completo](docs/project-status.md) e [hardening do GitHub](docs/github-hardening.md).
 
 ## Roadmap
 
