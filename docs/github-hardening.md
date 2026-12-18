@@ -25,6 +25,7 @@ Após os workflows executarem, selecionar os checks exatos publicados pelo GitHu
 - `CI / pytest (3.13)`
 - `CI / pytest (3.14)`
 - `Dependency Audit / pip-audit`
+- `CodeQL / Analyze Python`
 
 Durante a Fase 1, a CI roda os sete testes originais porque o teste adversarial de SEC-001 ainda reproduz uma falha. Após a Fase 2, alterar a CI para executar `python -m pytest -q`.
 
@@ -38,3 +39,8 @@ Durante a Fase 1, a CI roda os sete testes originais porque o teste adversarial 
 
 ## Limite
 Rulesets e proteção de branch exigem configuração administrativa no GitHub. Só declarar a proteção ativa após verificar a configuração remota.
+
+## Scanners adicionais
+- CodeQL analisa padrões de vulnerabilidade no código Python.
+- Secret scanning e push protection devem ser ativados nas configurações de segurança do repositório, quando disponíveis.
+- Um scanner de segredos no histórico ainda é necessário; CodeQL não substitui essa verificação.
