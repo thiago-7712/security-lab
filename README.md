@@ -1,5 +1,121 @@
-# mini-REX
+# mini-REX Security Lab
 
-Laboratório didático de autoridade de execução, usado no desafio técnico de segurança da FoundLab.
+**Status:** Em andamento — Fase 1 · **Escopo:** laboratório local · **Linguagem:** Python
 
-As instruções do desafio estão em [`DESAFIO.md`](DESAFIO.md). Substitua este README pelo seu, conforme explicado lá.
+> Avaliação de segurança de uma arquitetura didática de autoridade de execução: modelagem de ameaças, testes adversariais, recibos assinados, validação monetária, prevenção de replay, concorrência, conciliação e menor privilégio.
+
+## Visão geral
+
+O mini-REX demonstra a separação entre **propor**, **autorizar** e **executar** uma ação. Um modelo de linguagem pode produzir uma proposta, mas não deve conceder autoridade. Uma decisão determinística baseada em política é representada por um recibo, que deve ser validado pelo ponto de execução antes de qualquer efeito.
+
+Este repositório registra uma análise independente e educacional do código fornecido no desafio técnico. O escopo é exclusivamente local: o ledger é simulado e não movimenta dinheiro real. Este trabalho não é uma auditoria de sistemas de produção e não representa posicionamento oficial da FoundLab.
+
+## Estado atual — 18/12/2026
+
+| Atividade | Situação |
+|---|---|
+| Leitura dos módulos e políticas | Concluída |
+| Modelo de ameaças | Inicial, em consolidação |
+| SEC-001 — chave pública do recibo não ancorada | Reproduzido |
+| SEC-002 — chave Pix fora do hash da ação | Reproduzido |
+| Demais hipóteses | Em validação |
+| Correções da Fase 2 | Ainda não iniciadas |
+| Desafios avançados e ADR | Planejados |
+
+### Evidências reproduzidas
+
+1. Um recibo originalmente `DENY` foi alterado para `ALLOW`, assinado com uma chave Ed25519 controlada pelo atacante e aceito por `verify()`. A falha está no vínculo de confiança da chave pública, não no algoritmo Ed25519.
+2. Um recibo emitido para `chave-original` foi aceito pelo PEP com uma proposta contendo `chave-alterada`; o ledger registrou a chave alterada. O hash da ação não inclui `pix_key`, embora o PEP use esse campo na execução.
+
+Detalhes: [registro de achados](docs/findings.md) e [relatório](RELATORIO.md).
+
+## Arquitetura
+
+```mermaid
+flowchart TD
+  A["Modelo / documento não confiável"] --> B["Proposer"]
+  B --> C["PDP + policy.json"]
+  C --> D["Receipt assinado"]
+  D --> E["PEP"]
+  E --> F["SandboxLedger"]
+  F --> G["Webhook / conciliação"]
+  H["Observer"] -.-> I["Eventos e evidências"]
+```
+
+Autorização, execução e evidência são estados independentes. Um timeout após o efeito não prova que a operação deixou de ocorrer. Veja [arquitetura e invariantes](docs/architecture.md).
+
+## Escopo e ética
+
+- Somente código e dados sintéticos locais.
+- Nenhum teste contra sistemas, APIs, contas ou infraestrutura real.
+- Nenhum segredo, chave privada, token ou dado pessoal no repositório.
+- Achados só são promovidos a confirmados após evidência reproduzível.
+- O conteúdo não deve ser interpretado como descrição da implementação de produção da FoundLab.
+
+Consulte [SECURITY.md](SECURITY.md) e [NOTICE.md](NOTICE.md).
+
+## Como executar
+
+Requisitos: Python 3.12+.
+
+Linux / Kali / WSL:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Windows PowerShell:
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Durante a Fase 1, o teste adversarial de SEC-001 deve falhar enquanto a vulnerabilidade existir. Para executar a baseline original:
+```bash
+python -m pytest -q tests/test_fluxo_feliz.py
+```
+
+Para reproduzir também o ataque:
+```bash
+python -m pytest -q
+```
+
+Estado observado: 7 testes originais aprovados e 1 teste adversarial falhando intencionalmente. Isso não é aprovação de segurança. Após as correções da Fase 2, a CI deverá executar a suíte completa sem exclusões.
+
+## Estrutura
+
+- `minirex/` — implementação didática original.
+- `tests/` — testes originais e adversariais.
+- `infra/` — política IAM do Observer fornecida no desafio.
+- `docs/` — arquitetura, ameaças, achados e hardening do GitHub.
+- `RELATORIO.md` — registro de evidências, severidade e estado das correções.
+- `DESAFIO.md` — enunciado original.
+
+## Automação
+
+- GitHub Actions: baseline dos sete testes originais durante a Fase 1.
+- GitHub Actions: auditoria de dependências com `pip-audit`.
+- Dependabot: atualizações semanais de dependências Python e Actions.
+- Workflows com permissões mínimas de leitura e Actions fixadas por SHA.
+
+As regras administrativas de proteção de `main` precisam ser ativadas nas configurações do GitHub; veja [github-hardening.md](docs/github-hardening.md).
+
+## Roadmap
+
+- [x] Ler o código, política e IAM policy.
+- [x] Reproduzir SEC-001 e SEC-002.
+- [ ] Concluir modelo de ameaças e pelo menos seis problemas.
+- [ ] Testes adversariais para os achados.
+- [ ] Corrigir pelo menos quatro problemas, incluindo dinheiro e assinatura.
+- [ ] Validar concorrência, timeout pós-efeito e Observer.
+- [ ] ADR-001, relatório final e apresentação.
+
+## English summary
+
+An educational, local-only security assessment of a didactic execution-authority architecture. The project explores threat modeling, adversarial tests, signed authorization receipts, monetary validation, replay resistance, concurrency, ambiguous provider timeouts, webhook reconciliation, and IAM least privilege. Two issues have been reproduced; fixes and remaining tests are still in progress.
+
+**Maintainer:** Thiago · **Status:** Educational security lab — work in progress.
