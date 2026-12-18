@@ -100,6 +100,7 @@ Estado observado: 7 testes originais aprovados e 1 teste adversarial falhando in
 
 - GitHub Actions: baseline dos sete testes originais durante a Fase 1.
 - GitHub Actions: auditoria de dependências com `pip-audit`.
+- GitHub CodeQL: análise estática de segurança para Python.
 - Dependabot: atualizações semanais de dependências Python e Actions.
 - Workflows com permissões mínimas de leitura e Actions fixadas por SHA.
 
