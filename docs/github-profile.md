@@ -3,7 +3,7 @@
 ## Foto
 - Foto atual, nítida e quadrada.
 - Rosto e ombros, iluminação frontal e fundo neutro.
-- Evitar logos/crachás e informações de ambientes internos.
+- Evitar logos, crachás e informações de ambientes internos.
 
 ## Bio sugerida
 > Estudante de Cibersegurança | Foco em Segurança Ofensiva e Pentest | Python, Linux, Redes e Segurança de Aplicações em desenvolvimento
@@ -29,7 +29,7 @@ Estou construindo uma base prática em Linux, redes, Python e segurança de apli
 - Modelagem de ameaças e testes de segurança
 
 ## Projetos
-- mini-REX Security Lab — análise de segurança de um laboratório local com modelagem de ameaças e testes adversariais.
+- Execution Authority Security Lab — análise de segurança de um laboratório sintético com modelagem de ameaças e testes adversariais.
 
 ## Como trabalho
 - Escopo autorizado e ambientes controlados
@@ -37,7 +37,7 @@ Estou construindo uma base prática em Linux, redes, Python e segurança de apli
 - Separação entre fatos, hipóteses e limitações
 ```
 
-Só divulgue vínculo/cargo na FoundLab depois do início formal e com autorização para divulgar. Use o título oficial e datas corretas.
+Só divulgue vínculos, cargos e datas depois do início formal e com autorização para divulgação. Use o título oficial e informações corretas.
 
 ## Checklist
 - [ ] Foto e bio revisadas.
