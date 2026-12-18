@@ -1,4 +1,4 @@
-# Modelo de ameaças — mini-REX
+# Modelo de ameaças — laboratório de autoridade de execução
 
 > Versão preliminar; atualizar ao concluir a Fase 1.
 

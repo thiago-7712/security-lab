@@ -1,4 +1,4 @@
-# Relatório de Segurança — mini-REX
+# Relatório de Segurança — Execution Authority Security Lab
 
 > Preliminar — Fase 1 (Reconhecimento). Atualizado em 18/12/2026.
 
@@ -99,7 +99,26 @@ A falha é o teste adversarial de SEC-001, que demonstra o comportamento vulner�
 ## Correções e reteste
 Ainda não iniciados. A Fase 2 deve corrigir pelo menos quatro problemas, incluindo obrigatoriamente validação monetária e verificação de assinatura. Para cada correção, registrar teste de ataque, mudança, resultado após correção e risco residual. Nenhum teste deve ser removido ou enfraquecido.
 
+## Governança e automação do repositório
+
+O PR #3 foi integrado por squash em 18/12/2026. A branch `main` agora contém CI, Dependency Audit, CodeQL, Code Quality e o workflow manual Gitleaks History Audit.
+
+Na execução pré-merge do PR #3, os checks de CI em Python 3.12, 3.13 e 3.14, `pip-audit`, CodeQL, Ruff lint e cobertura baseline passaram. CodeQL não reportou novos alertas no diff. A GitHub Dependency Review Action foi testada e retornou HTTP 403 ao consultar a API de comparação do Dependency Graph; ela foi removida do PR. Isso não comprova vulnerabilidade em dependências. `pip-audit` permanece como controle automatizado e passou.
+
+Após o merge, uma nova rodada de push foi disparada para CI, Dependency Audit, Code Quality e CodeQL; confirmar o resultado final antes de registrar aprovação pós-merge.
+
+O ruleset `protect-main` foi encontrado com enforcement `active`. Porém, os filtros de referência e a lista de status checks obrigatórios estavam vazios, e a consulta da branch retornou `protected: false`. Portanto, a proteção efetiva da `main` ainda não foi comprovada. Consultar [docs/github-hardening.md](docs/github-hardening.md).
+
+O workflow Gitleaks não foi executado, pois o histórico público ainda contém versões pré-sanitização. A reescrita completa do histórico permanece pendente; a integração disponível não oferece criação de commit raiz sem pai para concluir essa operação.
+
 ## Histórico
+
 | Data | Atualização |
 |---|---|
 | 18/12/2026 | Leitura do código e políticas; modelo inicial; SEC-001 e SEC-002 reproduzidos. |
+| 18/12/2026 | Workflows complementares propostos e revisados; checks pré-merge aprovados. |
+| 18/12/2026 | PR #3 integrado por squash à `main`; merge commit `31bbbf6e98ef1ec634d710185fe618780da88268`. |
+| 18/12/2026 | Dependency Review Action removida após HTTP 403; `pip-audit` mantido como verificação de dependências em PRs. |
+
+## Sanitização da versão pública
+A versão pública do enunciado e dos documentos foi generalizada para remover nomes organizacionais, referências a produtos internos e contatos. O ARN do Observer foi substituído por identificadores fictícios. Esta edição dos arquivos não apaga versões anteriores do histórico Git; consulte `docs/sanitization.md` antes de divulgar o link.

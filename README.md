@@ -1,4 +1,4 @@
-# mini-REX Security Lab
+# Execution Authority Security Lab
 
 **Status:** Em andamento — Fase 1 · **Escopo:** laboratório local · **Linguagem:** Python
 
@@ -6,9 +6,9 @@
 
 ## Visão geral
 
-O mini-REX demonstra a separação entre **propor**, **autorizar** e **executar** uma ação. Um modelo de linguagem pode produzir uma proposta, mas não deve conceder autoridade. Uma decisão determinística baseada em política é representada por um recibo, que deve ser validado pelo ponto de execução antes de qualquer efeito.
+Este laboratório demonstra a separação entre **propor**, **autorizar** e **executar** uma ação. Um componente de IA pode produzir uma proposta, mas não deve conceder autoridade. Uma decisão determinística baseada em política é representada por um recibo, que deve ser validado pelo ponto de execução antes de qualquer efeito.
 
-Este repositório registra uma análise independente e educacional do código fornecido no desafio técnico. O escopo é exclusivamente local: o ledger é simulado e não movimenta dinheiro real. Este trabalho não é uma auditoria de sistemas de produção e não representa posicionamento oficial da FoundLab.
+O repositório registra uma análise educacional e independente de uma implementação sintética. O escopo é exclusivamente local: o ledger é simulado e não movimenta dinheiro real. O projeto não é uma auditoria de sistemas de produção nem descreve arquitetura, serviços ou controles de qualquer organização.
 
 ## Estado atual — 18/12/2026
 
@@ -20,11 +20,12 @@ Este repositório registra uma análise independente e educacional do código fo
 | SEC-002 — chave Pix fora do hash da ação | Reproduzido |
 | Demais hipóteses | Em validação |
 | Correções da Fase 2 | Ainda não iniciadas |
-| Desafios avançados e ADR | Planejados |
+| Workflows complementares | Integrados à `main`; checks do PR passaram |
+| Hardening da branch principal | Ruleset encontrado; escopo e checks obrigatórios precisam de ajuste/validação |
 
 ### Evidências reproduzidas
 
-1. Um recibo originalmente `DENY` foi alterado para `ALLOW`, assinado com uma chave Ed25519 controlada pelo atacante e aceito por `verify()`. A falha está no vínculo de confiança da chave pública, não no algoritmo Ed25519.
+1. Um recibo originalmente `DENY` foi alterado para `ALLOW`, assinado com uma chave Ed25519 controlada pelo atacante e aceito por `verify()`. A falha está no vínculo de confiança da chave, não no algoritmo Ed25519.
 2. Um recibo emitido para `chave-original` foi aceito pelo PEP com uma proposta contendo `chave-alterada`; o ledger registrou a chave alterada. O hash da ação não inclui `pix_key`, embora o PEP use esse campo na execução.
 
 Detalhes: [registro de achados](docs/findings.md) e [relatório](RELATORIO.md).
@@ -33,7 +34,7 @@ Detalhes: [registro de achados](docs/findings.md) e [relatório](RELATORIO.md).
 
 ```mermaid
 flowchart TD
-  A["Modelo / documento não confiável"] --> B["Proposer"]
+  A["Entrada não confiável"] --> B["Proposer"]
   B --> C["PDP + policy.json"]
   C --> D["Receipt assinado"]
   D --> E["PEP"]
@@ -44,15 +45,16 @@ flowchart TD
 
 Autorização, execução e evidência são estados independentes. Um timeout após o efeito não prova que a operação deixou de ocorrer. Veja [arquitetura e invariantes](docs/architecture.md).
 
-## Escopo e ética
+## Escopo, privacidade e ética
 
 - Somente código e dados sintéticos locais.
 - Nenhum teste contra sistemas, APIs, contas ou infraestrutura real.
+- Identificadores de recursos, contas e nomes específicos foram generalizados na versão pública.
 - Nenhum segredo, chave privada, token ou dado pessoal no repositório.
 - Achados só são promovidos a confirmados após evidência reproduzível.
-- O conteúdo não deve ser interpretado como descrição da implementação de produção da FoundLab.
+- O conteúdo não deve ser interpretado como descrição de implementação de produção.
 
-Consulte [SECURITY.md](SECURITY.md) e [NOTICE.md](NOTICE.md).
+Consulte [SECURITY.md](SECURITY.md), [NOTICE.md](NOTICE.md) e [política de sanitização](docs/sanitization.md).
 
 ## Como executar
 
@@ -88,21 +90,24 @@ Estado observado: 7 testes originais aprovados e 1 teste adversarial falhando in
 
 ## Estrutura
 
-- `minirex/` — implementação didática original.
+- `minirex/` — pacote didático fornecido no starter code.
 - `tests/` — testes originais e adversariais.
-- `infra/` — política IAM do Observer fornecida no desafio.
+- `infra/` — política IAM de exemplo sanitizada.
 - `docs/` — arquitetura, ameaças, achados e hardening do GitHub.
 - `RELATORIO.md` — registro de evidências, severidade e estado das correções.
-- `DESAFIO.md` — enunciado original.
+- `DESAFIO.md` — resumo público sanitizado dos requisitos técnicos.
 
-## Automação
+## Automação e governança
 
-- GitHub Actions: baseline dos sete testes originais durante a Fase 1.
-- GitHub Actions: auditoria de dependências com `pip-audit`.
+- GitHub Actions CI: baseline dos sete testes originais durante a Fase 1.
+- Dependency Audit: `pip-audit` em pull requests, pushes na `main`, agenda semanal e execução manual.
+- GitHub CodeQL: análise estática de segurança para Python.
+- Code Quality: Ruff e cobertura informativa da baseline.
+- Gitleaks History Audit: workflow manual; ainda não executado porque commits antigos contêm versões pré-sanitização.
 - Dependabot: atualizações semanais de dependências Python e Actions.
-- Workflows com permissões mínimas de leitura e Actions fixadas por SHA.
+- A Dependency Review Action foi testada, mas removida após HTTP 403 na API Dependency Graph; `pip-audit` continua como controle de dependências em pull requests.
 
-As regras administrativas de proteção de `main` precisam ser ativadas nas configurações do GitHub; veja [github-hardening.md](docs/github-hardening.md).
+O PR #3 foi integrado por squash em 18/12/2026. O ruleset `protect-main` foi encontrado como ativo, mas a API indicou que a branch `main` ainda não aparece como protegida e não há checks obrigatórios configurados. Consulte [estado completo](docs/project-status.md) e [hardening do GitHub](docs/github-hardening.md).
 
 ## Roadmap
 
@@ -116,6 +121,6 @@ As regras administrativas de proteção de `main` precisam ser ativadas nas conf
 
 ## English summary
 
-An educational, local-only security assessment of a didactic execution-authority architecture. The project explores threat modeling, adversarial tests, signed authorization receipts, monetary validation, replay resistance, concurrency, ambiguous provider timeouts, webhook reconciliation, and IAM least privilege. Two issues have been reproduced; fixes and remaining tests are still in progress.
+An educational, local-only security assessment of a synthetic execution-authority architecture. The project explores threat modeling, adversarial tests, signed authorization receipts, monetary validation, replay resistance, concurrency, ambiguous provider timeouts, webhook reconciliation, and IAM least privilege. Two issues have been reproduced; fixes and remaining tests are still in progress.
 
 **Maintainer:** Thiago · **Status:** Educational security lab — work in progress.
