@@ -1,4 +1,4 @@
-# Arquitetura do mini-REX
+# Arquitetura do laboratório de autoridade de execução
 
 ## Objetivo
 Demonstrar a separação entre proposta, decisão, execução e conciliação em um fluxo com efeito financeiro simulado.
