@@ -101,19 +101,13 @@ Ainda não iniciados. A Fase 2 deve corrigir pelo menos quatro problemas, inclui
 
 ## Governança e automação do repositório
 
-O PR #3 (`chore/security-workflows-2026-12`) propõe três workflows complementares: Dependency Review, Code Quality (Ruff + cobertura informativa) e Gitleaks History Audit manual.
+O PR #3 (`chore/security-workflows-2026-12`) propõe Code Quality (Ruff e cobertura informativa) e Gitleaks manual de histórico. O workflow `dependency-audit.yml` existente executa `pip-audit` em pull requests, pushes na `main`, agenda semanal e execução manual.
 
-Na revisão do PR #3, oito checks passaram:
-- CI nos três runtimes Python (3.12, 3.13 e 3.14).
-- `pip-audit`.
-- `Analyze Python` / CodeQL.
-- Ruff lint.
-- Baseline test coverage.
-- Resultado do CodeQL sem novos alertas no diff.
+A GitHub Dependency Review Action foi testada e retornou HTTP 403 ao consultar a API de comparação do Dependency Graph. A ação foi removida do PR para não manter um check permanentemente vermelho sem acesso à API. Isso não comprova vulnerabilidade em dependências. `pip-audit` permanece como controle automatizado e passou na revisão.
 
-O check de Dependency Review falhou com HTTP 403 ao consultar a API de comparação do Dependency Graph. Isso indica falha de acesso à API, não uma vulnerabilidade comprovada em dependências. É necessário habilitar/validar Dependency Graph ou corrigir a permissão usada pelo job e executar novamente.
+Na revisão inicial do PR #3, os checks de CI em Python 3.12, 3.13 e 3.14, `pip-audit`, CodeQL, Ruff lint e cobertura baseline passaram. CodeQL não reportou novos alertas no diff. Após a remoção da Dependency Review, é necessária nova execução para confirmar o estado final do PR.
 
-O ruleset `protect-main` foi encontrado com enforcement `active`. Porém, no retorno da API, os filtros de referência e a lista de status checks obrigatórios estavam vazios, e a consulta da branch retornou `protected: false`. Portanto, a proteção efetiva da `main` ainda não foi comprovada. Consultar [docs/github-hardening.md](docs/github-hardening.md).
+O ruleset `protect-main` foi encontrado com enforcement `active`. Porém, os filtros de referência e a lista de status checks obrigatórios estavam vazios, e a consulta da branch retornou `protected: false`. Portanto, a proteção efetiva da `main` ainda não foi comprovada. Consultar [docs/github-hardening.md](docs/github-hardening.md).
 
 O workflow Gitleaks não foi executado, pois o histórico público ainda contém versões pré-sanitização. A reescrita completa do histórico permanece pendente; a integração disponível não oferece criação de commit raiz sem pai para concluir essa operação.
 
@@ -122,7 +116,8 @@ O workflow Gitleaks não foi executado, pois o histórico público ainda contém
 | Data | Atualização |
 |---|---|
 | 18/12/2026 | Leitura do código e políticas; modelo inicial; SEC-001 e SEC-002 reproduzidos. |
-| 18/12/2026 | Workflows complementares propostos no PR #3; oito checks passaram e Dependency Review retornou 403. |
+| 18/12/2026 | Workflows complementares propostos no PR #3; checks iniciais revisados. |
+| 18/12/2026 | Dependency Review Action testada (HTTP 403) e removida do PR; auditoria pip-audit mantida para pull requests. |
 | 18/12/2026 | Encontrado ruleset `protect-main` ativo, mas escopo da branch e status checks obrigatórios não comprovados. |
 
 ## Sanitização da versão pública
