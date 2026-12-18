@@ -99,10 +99,31 @@ A falha é o teste adversarial de SEC-001, que demonstra o comportamento vulner�
 ## Correções e reteste
 Ainda não iniciados. A Fase 2 deve corrigir pelo menos quatro problemas, incluindo obrigatoriamente validação monetária e verificação de assinatura. Para cada correção, registrar teste de ataque, mudança, resultado após correção e risco residual. Nenhum teste deve ser removido ou enfraquecido.
 
+## Governança e automação do repositório
+
+O PR #3 (`chore/security-workflows-2026-12`) propõe três workflows complementares: Dependency Review, Code Quality (Ruff + cobertura informativa) e Gitleaks History Audit manual.
+
+Na revisão do PR #3, oito checks passaram:
+- CI nos três runtimes Python (3.12, 3.13 e 3.14).
+- `pip-audit`.
+- `Analyze Python` / CodeQL.
+- Ruff lint.
+- Baseline test coverage.
+- Resultado do CodeQL sem novos alertas no diff.
+
+O check de Dependency Review falhou com HTTP 403 ao consultar a API de comparação do Dependency Graph. Isso indica falha de acesso à API, não uma vulnerabilidade comprovada em dependências. É necessário habilitar/validar Dependency Graph ou corrigir a permissão usada pelo job e executar novamente.
+
+O ruleset `protect-main` foi encontrado com enforcement `active`. Porém, no retorno da API, os filtros de referência e a lista de status checks obrigatórios estavam vazios, e a consulta da branch retornou `protected: false`. Portanto, a proteção efetiva da `main` ainda não foi comprovada. Consultar [docs/github-hardening.md](docs/github-hardening.md).
+
+O workflow Gitleaks não foi executado, pois o histórico público ainda contém versões pré-sanitização. A reescrita completa do histórico permanece pendente; a integração disponível não oferece criação de commit raiz sem pai para concluir essa operação.
+
 ## Histórico
+
 | Data | Atualização |
 |---|---|
 | 18/12/2026 | Leitura do código e políticas; modelo inicial; SEC-001 e SEC-002 reproduzidos. |
+| 18/12/2026 | Workflows complementares propostos no PR #3; oito checks passaram e Dependency Review retornou 403. |
+| 18/12/2026 | Encontrado ruleset `protect-main` ativo, mas escopo da branch e status checks obrigatórios não comprovados. |
 
 ## Sanitização da versão pública
 A versão pública do enunciado e dos documentos foi generalizada para remover nomes organizacionais, referências a produtos internos e contatos. O ARN do Observer foi substituído por identificadores fictícios. Esta edição dos arquivos não apaga versões anteriores do histórico Git; consulte `docs/sanitization.md` antes de divulgar o link.
