@@ -1,9 +1,9 @@
 # Notice and attribution
 
-The mini-REX challenge brief and starter code were provided in the context of an educational technical challenge from FoundLab.
+This repository contains an independent educational security lab built from a synthetic starter project and challenge requirements.
 
-This repository contains an independent educational analysis and student-authored documentation, tests, and modifications. It is not an official FoundLab repository and does not imply endorsement, employment status, or disclosure of any production implementation.
+The public version intentionally generalizes identifying names, resource identifiers, account references, and organization-specific descriptions. It is not an official repository or a description of any organization's production systems.
 
-No customer data, operational credentials, private keys, production logs, or internal deployment configuration should be added.
+No customer data, operational credentials, private keys, production logs, internal deployment configuration, or real payment information should be added.
 
-See LICENSE for the limited scope of the license granted to original student-authored contributions.
+The starter code and third-party materials remain subject to the rights and terms of their respective authors. See LICENSE for the limited scope of the license granted to original student-authored contributions.
