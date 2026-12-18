@@ -1,4 +1,4 @@
-# Relatório de Segurança — mini-REX
+# Relatório de Segurança — Execution Authority Security Lab
 
 > Preliminar — Fase 1 (Reconhecimento). Atualizado em 18/12/2026.
 
@@ -103,3 +103,6 @@ Ainda não iniciados. A Fase 2 deve corrigir pelo menos quatro problemas, inclui
 | Data | Atualização |
 |---|---|
 | 18/12/2026 | Leitura do código e políticas; modelo inicial; SEC-001 e SEC-002 reproduzidos. |
+
+## Sanitização da versão pública
+A versão pública do enunciado e dos documentos foi generalizada para remover nomes organizacionais, referências a produtos internos e contatos. O ARN do Observer foi substituído por identificadores fictícios. Esta edição dos arquivos não apaga versões anteriores do histórico Git; consulte `docs/sanitization.md` antes de divulgar o link.
