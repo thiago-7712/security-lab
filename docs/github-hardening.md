@@ -31,27 +31,27 @@ Selecionar os nomes que aparecem no GitHub Actions para a branch protegida:
 - `pip-audit`
 - `Analyze Python`
 - `Ruff lint`
-- `Review dependency changes` somente depois de corrigido o erro 403 descrito abaixo.
 
-O relatório `Baseline test coverage` é informativo neste estágio e não precisa bloquear merge. O check `CodeQL` também apareceu como resultado de segurança sem novos alertas na revisão do PR.
+O relatório `Baseline test coverage` é informativo neste estágio e não precisa bloquear merge. O check `CodeQL` também apareceu como resultado de segurança sem novos alertas no diff do PR.
 
 ## Estado dos workflows
 
-O PR #3 (`chore/security-workflows-2026-12`) adiciona:
-- **Dependency Review**: compara dependências em pull requests e falha a partir de severidade moderada.
+O PR #3 (`chore/security-workflows-2026-12`) mantém:
 - **Code Quality**: Ruff com regras essenciais e cobertura informativa da baseline.
 - **Gitleaks History Audit**: análise manual do histórico completo, acionada por `workflow_dispatch`.
 
-Na última verificação do PR #3:
+A auditoria `pip-audit` existente já executa em `pull_request`, `push` para `main`, agenda semanal e execução manual. Na revisão do PR #3, `pip-audit` passou.
+
+A GitHub Dependency Review Action foi testada, mas retornou HTTP 403 ao consultar a API de comparação do Dependency Graph. A ação foi removida do PR para não deixar um check permanentemente vermelho enquanto a API não está acessível. Isso não é evidência de uma dependência vulnerável. A auditoria `pip-audit` permanece como verificação automatizada de dependências. Reconsiderar Dependency Review quando o Dependency Graph e as permissões estiverem disponíveis.
+
+Na revisão anterior do PR #3:
 - CI: `pytest (3.12)`, `pytest (3.13)`, `pytest (3.14)` — sucesso.
 - Dependency Audit / `pip-audit` — sucesso.
 - CodeQL / `Analyze Python` — sucesso.
 - Ruff lint — sucesso.
 - Baseline test coverage — sucesso.
 - CodeQL (resultado de segurança do PR) — sucesso, sem novos alertas no diff.
-- Dependency Review — falhou com HTTP 403 ao consultar a API de comparação do Dependency Graph.
-
-A falha de Dependency Review **não comprova uma vulnerabilidade em dependência**. O job não conseguiu consultar a API. A causa pode ser Dependency Graph desativado ou permissão insuficiente para a integração. Habilitar Dependency Graph em **Settings → Code security and analysis** e executar novamente; se persistir, revisar as permissões da integração/token.
+- Dependency Review — HTTP 403; ação removida após a análise.
 
 ## Configurações nativas de segurança
 
@@ -61,7 +61,7 @@ Em **Settings → Code security and analysis**, habilitar e verificar, quando di
 - Secret scanning.
 - Push protection.
 
-Essas funções são configurações do GitHub, não arquivos YAML de Actions. A integração usada nesta revisão não oferece uma operação para ativá-las nem ler com segurança todos os detalhes administrativos. O estado de Secret Scanning e Push Protection permanece **não verificado**; não declarar que estão ativos sem confirmação na interface.
+Essas funções são configurações do GitHub, não arquivos YAML de Actions. A integração usada nesta revisão não oferece uma operação para ativá-las nem ler com segurança todos os detalhes administrativos. O estado de Secret Scanning, Push Protection e alertas/updates do Dependabot permanece **não verificado**; não declarar que estão ativos sem confirmação na interface.
 
 ## Gitleaks e histórico Git
 
