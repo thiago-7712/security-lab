@@ -23,11 +23,12 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 ## Pull request de workflows
 - PR: https://github.com/thiago-7712/security-lab/pull/3
 - Branch: `chore/security-workflows-2026-12`
-- Head verificado na revisão: `cd0c861acdebf0ac41ed5385a8a8703bdba1e26a`
-- Arquivos: `.github/workflows/dependency-review.yml`, `.github/workflows/quality.yml`, `.github/workflows/gitleaks-history.yml`, `docs/github-hardening.md`.
-- O PR continuava aberto durante a revisão; não foi integrado.
+- O PR propõe `.github/workflows/quality.yml`, `.github/workflows/gitleaks-history.yml` e atualizações de documentação.
+- A auditoria `pip-audit` já existente executa em pull requests e passou na revisão.
+- A GitHub Dependency Review Action foi testada e retornou HTTP 403 ao consultar o Dependency Graph. Foi retirada do PR para evitar um check permanentemente vermelho; `pip-audit` permanece como verificação automatizada de dependências.
+- O PR só deve ser integrado após a nova rodada de checks terminar e ficar verde.
 
-## Resultado dos checks no PR #3
+## Resultado dos checks observados no PR #3
 | Check | Resultado | Observação |
 |---|---|---|
 | pytest (3.12) | Sucesso | Baseline original |
@@ -38,7 +39,7 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 | CodeQL | Sucesso | Sem novos alertas no diff do PR |
 | Ruff lint | Sucesso | Regras essenciais |
 | Baseline test coverage | Sucesso | Relatório informativo |
-| Review dependency changes | Falha | HTTP 403 na API Dependency Graph; não é evidência de dependência vulnerável |
+| Review dependency changes | Falha na execução inicial | HTTP 403 no Dependency Graph; ação removida do PR depois |
 
 ## Proteção de branch
 - Ruleset `protect-main`: encontrado com enforcement `active`.
@@ -48,7 +49,8 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 - Conclusão: não afirmar que a regra protege efetivamente `main`. Ajustar o alvo para `refs/heads/main` e adicionar checks obrigatórios na interface GitHub. A integração atual não expõe escrita de rulesets.
 
 ## Controles nativos do GitHub
-- Dependency Review recebeu 403 ao consultar a comparação do Dependency Graph. Habilitar/validar Dependency Graph em Settings → Code security and analysis e repetir o workflow.
+- Dependency Review recebeu 403 ao consultar a comparação do Dependency Graph. A ação foi removida do PR enquanto a configuração/permissão não for resolvida.
+- `pip-audit` executa nos pull requests e substitui a verificação automatizada de vulnerabilidades dos requisitos no fluxo atual.
 - Dependabot alerts/security updates: estado não confirmado nesta revisão.
 - Secret scanning e push protection: estado não confirmado; a integração não oferece a ativação desses controles.
 - Configuração administrativa deve ser verificada diretamente na interface GitHub.
@@ -60,13 +62,12 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 - Não divulgar a branch pública como totalmente sanitizada até que o histórico e refs sejam resolvidos e verificados.
 
 ## Prioridades
-1. Corrigir configuração de Dependency Graph/Dependency Review e repetir os checks.
-2. Ajustar ruleset para que a API confirme que `main` está protegida e que os checks necessários são obrigatórios.
-3. Habilitar e verificar Secret Scanning, Push Protection, Dependabot alerts e updates.
-4. Resolver reescrita do histórico Git; só então executar Gitleaks integral.
-5. Revisar e integrar PR #3 após checks relevantes verdes.
-6. Retomar Fase 2: teste e correção de SEC-001/SEC-002 e validação monetária.
-7. Atualizar `RELATORIO.md`, `docs/findings.md`, `README.md` e este arquivo com os resultados reais após cada sessão.
+1. Ajustar o ruleset para que a API confirme que `main` está protegida e que os checks necessários são obrigatórios.
+2. Habilitar e verificar Secret Scanning, Push Protection, Dependabot alerts/updates e Dependency Graph.
+3. Resolver a reescrita do histórico Git; só então executar Gitleaks integral.
+4. Revisar a nova rodada de checks do PR #3 e integrar após todos os checks relevantes estarem verdes.
+5. Retomar Fase 2: teste e correção de SEC-001/SEC-002 e validação monetária.
+6. Atualizar `RELATORIO.md`, `docs/findings.md`, `README.md` e este arquivo com os resultados reais após cada sessão.
 
 ## Regras para futuras sessões
 - Leia este arquivo integralmente e depois leia o README, DESAFIO, RELATORIO, docs/findings, threat-model, architecture, sanitization, github-hardening, todos os ADRs, testes, políticas e workflows relevantes.
