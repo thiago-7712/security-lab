@@ -34,24 +34,18 @@ Selecionar os nomes que aparecem no GitHub Actions para a branch protegida:
 
 O relatório `Baseline test coverage` é informativo neste estágio e não precisa bloquear merge. O check `CodeQL` também apareceu como resultado de segurança sem novos alertas no diff do PR.
 
-## Estado dos workflows
+## Workflows integrados à main
 
-O PR #3 (`chore/security-workflows-2026-12`) mantém:
+O PR #3 foi integrado por squash. A branch principal agora contém:
+- **CI**: executa os sete testes originais na matriz Python 3.12, 3.13 e 3.14 durante a Fase 1.
+- **Dependency Audit**: executa `pip-audit` em pull requests, pushes para `main`, agenda semanal e execução manual.
+- **CodeQL**: análise estática de segurança para Python.
 - **Code Quality**: Ruff com regras essenciais e cobertura informativa da baseline.
 - **Gitleaks History Audit**: análise manual do histórico completo, acionada por `workflow_dispatch`.
 
-A auditoria `pip-audit` existente já executa em `pull_request`, `push` para `main`, agenda semanal e execução manual. Na revisão do PR #3, `pip-audit` passou.
+A GitHub Dependency Review Action foi testada, mas retornou HTTP 403 ao consultar a API de comparação do Dependency Graph. Foi removida do PR para não deixar um check permanentemente vermelho enquanto a API não está acessível. Isso não é evidência de uma dependência vulnerável. A auditoria `pip-audit` permanece como verificação automatizada de dependências.
 
-A GitHub Dependency Review Action foi testada, mas retornou HTTP 403 ao consultar a API de comparação do Dependency Graph. A ação foi removida do PR para não deixar um check permanentemente vermelho enquanto a API não está acessível. Isso não é evidência de uma dependência vulnerável. A auditoria `pip-audit` permanece como verificação automatizada de dependências. Reconsiderar Dependency Review quando o Dependency Graph e as permissões estiverem disponíveis.
-
-Na revisão anterior do PR #3:
-- CI: `pytest (3.12)`, `pytest (3.13)`, `pytest (3.14)` — sucesso.
-- Dependency Audit / `pip-audit` — sucesso.
-- CodeQL / `Analyze Python` — sucesso.
-- Ruff lint — sucesso.
-- Baseline test coverage — sucesso.
-- CodeQL (resultado de segurança do PR) — sucesso, sem novos alertas no diff.
-- Dependency Review — HTTP 403; ação removida após a análise.
+Na execução do PR, CI nos três runtimes, `pip-audit`, CodeQL, Ruff e cobertura baseline passaram. Novos runs de push foram disparados após o merge; consultar o estado atual antes de afirmar que a rodada pós-merge passou.
 
 ## Configurações nativas de segurança
 
@@ -65,7 +59,7 @@ Essas funções são configurações do GitHub, não arquivos YAML de Actions. A
 
 ## Gitleaks e histórico Git
 
-O workflow Gitleaks foi incluído como execução manual, mas **não foi executado**. O histórico público ainda contém versões antigas de documentos anteriores à sanitização. Executar um scan integral antes de resolver esse histórico pode produzir logs públicos com material que se deseja retirar.
+O workflow Gitleaks foi integrado como execução manual, mas **não foi executado**. O histórico público ainda contém versões antigas de documentos anteriores à sanitização. Executar um scan integral antes de resolver esse histórico pode produzir logs públicos com material que se deseja retirar.
 
 A sanitização da branch atual não remove os blobs dos commits antigos. A reescrita completa exige criar uma nova raiz de histórico com o conteúdo sanitizado, atualizar a branch com force-with-lease e orientar clones existentes a sincronizar novamente. A integração disponível permite atualizar referências existentes, mas não expõe a criação de um commit raiz sem pai; portanto, não é possível concluir essa reescrita por esta integração. Não force-push um commit descendente do histórico antigo esperando remover os blobs.
 
@@ -80,4 +74,4 @@ A sanitização da branch atual não remove os blobs dos commits antigos. A rees
 
 ## Limites administrativos
 
-A integração pode ler arquivos, PRs, commits, checks e rulesets, mas não expõe operações para editar regrasets nem para ativar os controles nativos de segurança do repositório. A ausência dessa função não significa que a configuração esteja desabilitada; significa que precisa ser verificada ou alterada na interface do GitHub.
+A integração pode ler arquivos, PRs, commits, checks e rulesets, mas não expõe operações para editar rulesets nem para ativar os controles nativos de segurança do repositório. A ausência dessa função não significa que a configuração esteja desabilitada; significa que precisa ser verificada ou alterada na interface do GitHub.
