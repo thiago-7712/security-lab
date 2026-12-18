@@ -20,7 +20,8 @@ O repositório registra uma análise educacional e independente de uma implement
 | SEC-002 — chave Pix fora do hash da ação | Reproduzido |
 | Demais hipóteses | Em validação |
 | Correções da Fase 2 | Ainda não iniciadas |
-| Desafios avançados e ADR | Planejados |
+| Workflows complementares | PR #3 aberto; checks revisados |
+| Hardening da branch principal | Ruleset encontrado; escopo e checks obrigatórios precisam de ajuste/validação |
 
 ### Evidências reproduzidas
 
@@ -96,15 +97,14 @@ Estado observado: 7 testes originais aprovados e 1 teste adversarial falhando in
 - `RELATORIO.md` — registro de evidências, severidade e estado das correções.
 - `DESAFIO.md` — resumo público sanitizado dos requisitos técnicos.
 
-## Automação
+## Automação e governança
 
 - GitHub Actions: baseline dos sete testes originais durante a Fase 1.
 - GitHub Actions: auditoria de dependências com `pip-audit`.
 - GitHub CodeQL: análise estática de segurança para Python.
 - Dependabot: atualizações semanais de dependências Python e Actions.
-- Workflows com permissões mínimas de leitura e Actions fixadas por SHA.
-
-As regras administrativas de proteção de `main` ainda precisam ser ativadas nas configurações do GitHub; veja [github-hardening.md](docs/github-hardening.md).
+- PR #3 propõe Dependency Review, Ruff/coverage e um Gitleaks manual de histórico.
+- Ruleset `protect-main` foi encontrado como ativo, mas a revisão da API indicou que a branch `main` ainda não aparece como protegida e não há checks obrigatórios configurados. Consulte [estado completo](docs/project-status.md) e [hardening do GitHub](docs/github-hardening.md).
 
 ## Roadmap
 
