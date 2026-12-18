@@ -20,15 +20,15 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 - Fase 3: concorrência, IA/entrada não confiável, timeout pós-efeito e Observer ainda precisam de testes/decisão; criar `docs/ADR-001.md`.
 - Testes locais conhecidos: 7 testes originais passaram; 1 teste adversarial de SEC-001 falha intencionalmente na Fase 1. Não declarar a suíte completa verde.
 
-## Pull request de workflows
-- PR: https://github.com/thiago-7712/security-lab/pull/3
-- Branch: `chore/security-workflows-2026-12`
-- O PR propõe `.github/workflows/quality.yml`, `.github/workflows/gitleaks-history.yml` e atualizações de documentação.
-- A auditoria `pip-audit` já existente executa em pull requests e passou na revisão.
-- A GitHub Dependency Review Action foi testada e retornou HTTP 403 ao consultar o Dependency Graph. Foi retirada do PR para evitar um check permanentemente vermelho; `pip-audit` permanece como verificação automatizada de dependências.
-- O PR só deve ser integrado após a nova rodada de checks terminar e ficar verde.
+## Workflows integrados à main
+- PR #3: https://github.com/thiago-7712/security-lab/pull/3 — fechado e merged em 18/12/2026.
+- Merge commit: `31bbbf6e98ef1ec634d710185fe618780da88268`.
+- Arquivos ativos: `.github/workflows/ci.yml`, `codeql.yml`, `dependency-audit.yml`, `quality.yml`, `gitleaks-history.yml`.
+- Code Quality executa Ruff e cobertura informativa.
+- Gitleaks History Audit é manual e ainda não foi executado.
+- `pip-audit` existente verifica pull requests; a Dependency Review Action foi testada, recebeu HTTP 403 no Dependency Graph e foi removida do PR.
 
-## Resultado dos checks observados no PR #3
+## Resultado dos checks do PR #3 antes do merge
 | Check | Resultado | Observação |
 |---|---|---|
 | pytest (3.12) | Sucesso | Baseline original |
@@ -39,7 +39,9 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 | CodeQL | Sucesso | Sem novos alertas no diff do PR |
 | Ruff lint | Sucesso | Regras essenciais |
 | Baseline test coverage | Sucesso | Relatório informativo |
-| Review dependency changes | Falha na execução inicial | HTTP 403 no Dependency Graph; ação removida do PR depois |
+| Review dependency changes | Falha na execução inicial | HTTP 403 no Dependency Graph; ação removida depois |
+
+Após o merge, novos runs de CI, Dependency Audit, Code Quality e CodeQL foram disparados para o commit da `main`; confirmar o resultado final antes de atualizar este status como green pós-merge.
 
 ## Proteção de branch
 - Ruleset `protect-main`: encontrado com enforcement `active`.
@@ -50,7 +52,7 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 
 ## Controles nativos do GitHub
 - Dependency Review recebeu 403 ao consultar a comparação do Dependency Graph. A ação foi removida do PR enquanto a configuração/permissão não for resolvida.
-- `pip-audit` executa nos pull requests e substitui a verificação automatizada de vulnerabilidades dos requisitos no fluxo atual.
+- `pip-audit` executa nos pull requests e passou na revisão pré-merge.
 - Dependabot alerts/security updates: estado não confirmado nesta revisão.
 - Secret scanning e push protection: estado não confirmado; a integração não oferece a ativação desses controles.
 - Configuração administrativa deve ser verificada diretamente na interface GitHub.
@@ -65,7 +67,7 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 1. Ajustar o ruleset para que a API confirme que `main` está protegida e que os checks necessários são obrigatórios.
 2. Habilitar e verificar Secret Scanning, Push Protection, Dependabot alerts/updates e Dependency Graph.
 3. Resolver a reescrita do histórico Git; só então executar Gitleaks integral.
-4. Revisar a nova rodada de checks do PR #3 e integrar após todos os checks relevantes estarem verdes.
+4. Verificar os runs de push pós-merge e manter este arquivo sincronizado com resultados reais.
 5. Retomar Fase 2: teste e correção de SEC-001/SEC-002 e validação monetária.
 6. Atualizar `RELATORIO.md`, `docs/findings.md`, `README.md` e este arquivo com os resultados reais após cada sessão.
 
