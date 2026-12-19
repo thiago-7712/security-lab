@@ -23,7 +23,7 @@ O repositório registra uma análise educacional e independente de uma implement
 | Workflows complementares | Integrados à `main` |
 | Atualizações Dependabot | PRs #1 e #2 integrados após checks aprovados |
 | Sanitização do histórico público | Branches públicas reconstruídas |
-| Gitleaks — histórico completo | 24 commits analisados; 0 achados |
+| Gitleaks — histórico completo | 39 commits analisados; 0 achados |
 | Proteção da branch principal | Ativa; `main` protegida, mas sem checks obrigatórios configurados |
 
 ### Evidências reproduzidas
@@ -106,11 +106,11 @@ Estado observado na baseline inicial: 7 testes originais aprovados e 1 teste adv
 - Dependency Audit: `pip-audit` em pull requests, pushes na `main`, agenda semanal e execução manual.
 - GitHub CodeQL: análise estática de segurança para Python.
 - Code Quality: Ruff e cobertura informativa da baseline.
-- Gitleaks History Audit: executa em cada push para `main` e também manualmente. A varredura mais recente analisou 24 commits (aprox. 127,72 KB) e encontrou 0 segredos; veja docs/gitleaks-report.md.
+- Gitleaks History Audit: executa em cada push para `main` e também manualmente. A validação pós-PR #8 analisou 39 commits/refs alcançáveis (aprox. 197,20 KB) e encontrou 0 segredos; veja docs/gitleaks-report.md.
 - Dependabot: atualizações semanais; PRs #1 (`cryptography`) e #2 (`pytest`) foram integrados após CI, auditoria de dependências, qualidade e CodeQL aprovados.
 - A Dependency Review Action foi testada, mas removida após HTTP 403 na API Dependency Graph; `pip-audit` continua como controle de dependências em pull requests.
 
-Os PRs #4 a #7 consolidaram correções e registros de hardening/documentação; a execução Gitleaks mais recente analisou 24 commits e encontrou 0 achados. O ruleset `protect-main` está ativo e o GitHub confirma `main` como protegida; a lista de checks obrigatórios ainda está vazia. O histórico público das branches foi reconstruído; clones antigos devem ser descartados e recriados. Consulte [estado completo](docs/project-status.md), [resultado do Gitleaks](docs/gitleaks-report.md), [sanitização](docs/sanitization.md) e [hardening do GitHub](docs/github-hardening.md).
+Os PRs #4 a #7 consolidaram correções e registros de hardening/documentação; a execução Gitleaks mais recente analisou 39 commits e encontrou 0 achados. O ruleset `protect-main` está ativo e o GitHub confirma `main` como protegida; a lista de checks obrigatórios ainda está vazia. O histórico público das branches foi reconstruído; clones antigos devem ser descartados e recriados. Consulte [estado completo](docs/project-status.md), [resultado do Gitleaks](docs/gitleaks-report.md), [sanitização](docs/sanitization.md) e [hardening do GitHub](docs/github-hardening.md).
 
 ## Progresso e roadmap
 
