@@ -110,7 +110,7 @@ Estado observado na baseline inicial: 7 testes originais aprovados e 1 teste adv
 - Dependabot: atualizações semanais; PRs #1 (`cryptography`) e #2 (`pytest`) foram integrados após CI, auditoria de dependências, qualidade e CodeQL aprovados.
 - A Dependency Review Action foi testada, mas removida após HTTP 403 na API Dependency Graph; `pip-audit` continua como controle de dependências em pull requests.
 
-Os PRs #4 a #7 consolidaram correções e registros de hardening/documentação; a execução Gitleaks mais recente analisou 39 commits e encontrou 0 achados. O ruleset `protect-main` está ativo e o GitHub confirma `main` como protegida; a lista de checks obrigatórios ainda está vazia. O histórico público das branches foi reconstruído; clones antigos devem ser descartados e recriados. Consulte [estado completo](docs/project-status.md), [resultado do Gitleaks](docs/gitleaks-report.md), [sanitização](docs/sanitization.md) e [hardening do GitHub](docs/github-hardening.md).
+Os PRs #4 a #8 consolidaram correções e registros de hardening/documentação; a execução Gitleaks mais recente analisou 39 commits e encontrou 0 achados. O ruleset `protect-main` está ativo e o GitHub confirma `main` como protegida; a lista de checks obrigatórios ainda está vazia. O histórico público das branches foi reconstruído; clones antigos devem ser descartados e recriados. Consulte [estado completo](docs/project-status.md), [resultado do Gitleaks](docs/gitleaks-report.md), [sanitização](docs/sanitization.md) e [hardening do GitHub](docs/github-hardening.md).
 
 ## Progresso e roadmap
 
