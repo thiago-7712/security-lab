@@ -33,3 +33,10 @@ Gitleaks é um scanner de segredos, não uma ferramenta para detectar nomes de o
 
 ## Declaração
 Sanitização reduz a exposição, mas não garante anonimato, remoção imediata de todo objeto interno do provedor nem autorização de terceiros para publicação. O mantenedor continua responsável por confirmar a permissão para publicar o conteúdo.
+
+## Metadados de autoria dos commits
+A revisão dos objetos Git identificou que os commits criados por operações web da integração usam o endereço de autoria configurado na conta GitHub. Esse valor fica visível nos metadados públicos dos commits, mesmo quando não aparece em arquivos do repositório. O Gitleaks não é um scanner de dados pessoais e não avalia essa exposição.
+
+Para novos commits, habilite **Settings → Emails → Keep my email addresses private** e configure o Git local para usar o endereço `noreply` fornecido pelo GitHub. A documentação oficial informa que commits anteriores continuam associados ao endereço antigo após a alteração da preferência: https://docs.github.com/en/account-and-profile/concepts/email-addresses.
+
+A integração usada nesta revisão não permite definir author/committer customizados na criação de commits; por isso, os metadados históricos não foram reescritos. A alteração desses campos exigiria uma reescrita adicional com uma ferramenta que aceite autor e committer personalizados. Não declarar essa exposição como removida.
