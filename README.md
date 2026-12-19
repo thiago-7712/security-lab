@@ -53,7 +53,7 @@ Autorização, execução e evidência são estados independentes. Um timeout ap
 - Somente código e dados sintéticos locais.
 - Nenhum teste contra sistemas, APIs, contas ou infraestrutura real.
 - Identificadores de recursos, contas e nomes específicos foram generalizados na versão pública.
-- Nenhum segredo, chave privada, token ou dado pessoal no repositório.
+- Não adicionar segredos, chaves privadas, tokens ou dados pessoais ao repositório.
 - Achados só são promovidos a confirmados após evidência reproduzível.
 - O conteúdo não deve ser interpretado como descrição de implementação de produção.
 
