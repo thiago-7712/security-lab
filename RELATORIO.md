@@ -127,16 +127,16 @@ Ainda não iniciados. A Fase 2 deve corrigir pelo menos quatro problemas, inclui
 
 ### Resultado Gitleaks — 18/12/2026
 
-A sequência válida de varreduras analisou 6 commits inicialmente, 20 após o PR #5, 22 após o PR #6 e, mais recentemente, 24 commits após o PR #7. Todas as execuções válidas encontraram zero achados e usaram `fetch-depth: 0`.
+A sequência válida de varreduras analisou 6 commits inicialmente, 20 após o PR #5, 22 após o PR #6, 24 após o PR #7 e, após o merge do PR #8, 39 commits/refs alcançáveis. Todas as execuções válidas encontraram zero achados e usaram `fetch-depth: 0`.
 
 | Métrica | Resultado |
 |---|---:|
-| Commits examinados | 24 |
-| Volume | Aproximadamente 127,72 KB |
+| Commits/refs alcançáveis examinados | 39 |
+| Volume | Aproximadamente 197,20 KB |
 | Achados de segredo | **0** |
 | Job | Sucesso |
 
-Evidência mais recente: [execução Gitleaks History Audit](https://github.com/thiago-7712/security-lab/actions/runs/50417760229). O workflow examinou 24 commits, aproximadamente 127,72 KB, encontrou 0 achados e publicou apenas a contagem agregada; o relatório detalhado foi removido durante o job.
+Evidência mais recente: [execução Gitleaks History Audit](https://github.com/thiago-7712/security-lab/actions/runs/50426719399). O workflow examinou 39 commits/refs alcançáveis, aproximadamente 197,20 KB, encontrou 0 achados e publicou apenas a contagem agregada; o relatório detalhado foi removido durante o job.
 
 **Interpretação e limite:** não foram detectados padrões de segredos no histórico e nas refs que foram baixados pelo workflow. Gitleaks é um scanner de segredos; não detecta necessariamente nomes de organizações, contatos, arquitetura confidencial ou autorização para publicar documentos. Refs internas de PRs já integrados, caches e clones antigos podem conservar objetos anteriores fora do histórico baixado. Clones antigos devem ser descartados e recriados. A reconstrução das branches públicas não garante coleta imediata dos objetos internos do GitHub.
 
@@ -149,7 +149,7 @@ O ruleset `protect-main` está ativo e inclui `~DEFAULT_BRANCH`. A API confirma 
 A revisão dos objetos Git identificou que os commits criados por operações web da integração usam o e-mail de autoria configurado na conta GitHub. Esse endereço fica visível nos metadados públicos dos commits; não aparece no conteúdo dos arquivos e não foi sinalizado pelo Gitleaks, que é um scanner de segredos e não de dados pessoais.
 
 Para novos commits, habilitar **Settings → Emails → Keep my email addresses private** e configurar o Git local para usar o endereço `noreply` fornecido pelo GitHub. Os commits anteriores mantêm o e-mail usado originalmente. A integração atual não permite definir author/committer customizados na criação de commits; a alteração dos metadados históricos exige reescrita adicional por uma ferramenta que suporte esses campos. Referência: https://docs.github.com/en/account-and-profile/concepts/email-addresses.
-### Checks do push após o PR #7 (execuções verificadas)
+### Checks do push após o merge do PR #8 (execuções verificadas)
 
 | Workflow | Execução | Resultado |
 |---|---|---|
@@ -167,7 +167,7 @@ Secret Scanning, Push Protection, Dependabot alerts/security updates e Dependenc
 
 ## Histórico
 
-| 18/12/2026 | Fase 1 documentada como concluída; percentual estimado de 31%; Gitleaks atualizado para 24 commits/0 achados; README de perfil publicado em repositório separado. |
+| 18/12/2026 | Fase 1 documentada como concluída; percentual estimado de 31%; Gitleaks atualizado para 39 commits/refs alcançáveis/0 achados; README de perfil publicado em repositório separado. |
 
 | Data | Atualização |
 |---|---|
