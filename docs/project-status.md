@@ -21,54 +21,79 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 - Testes locais conhecidos: 7 testes originais passaram; 1 teste adversarial de SEC-001 falha intencionalmente na Fase 1. Não declarar a suíte completa verde.
 
 ## Workflows e atualizações de dependências integrados à main
-- PR #3: https://github.com/thiago-7712/security-lab/pull/3 — merged.
-- PR #1 Dependabot: `cryptography>=51.0.1` — merged após CI nos três runtimes e `pip-audit` aprovados.
-- PR #2 Dependabot: `pytest>=9.2.0` — merged após reconciliar conflito com a atualização #1; CI, `pip-audit`, Code Quality e CodeQL passaram.
+- PR #3: workflows complementares integrados.
+- PR #1 Dependabot: `cryptography>=51.0.1` — integrado após CI e `pip-audit` aprovados.
+- PR #2 Dependabot: `pytest>=9.2.0` — integrado após reconciliar conflito; CI, `pip-audit`, Code Quality e CodeQL passaram.
+- PR #4: correção do workflow Gitleaks integrada após CI, Dependency Audit, Code Quality e CodeQL aprovados.
 - `requirements.txt` na `main`: `cryptography>=51.0.1` e `pytest>=9.2.0`.
-- Workflows ativos em `.github/workflows/`: CI, CodeQL, Dependency Audit, Code Quality e Gitleaks History Audit manual.
-- Não há PRs abertos na última consulta.
+- Workflows ativos: CI, CodeQL, Dependency Audit, Code Quality e Gitleaks History Audit.
+- Dependency Review Action foi removida após HTTP 403 no Dependency Graph; `pip-audit` permanece como auditoria de dependências em PRs.
+- PRs #1 a #4 estão fechados; PR #4 foi integrado por squash.
 
-## Checks verificados
-- PR #3: CI Python 3.12/3.13/3.14, `pip-audit`, CodeQL, Ruff lint e cobertura baseline passaram.
-- PR #1: CI Python 3.12/3.13/3.14 e `pip-audit` passaram.
-- PR #2 após reconciliar as duas atualizações: CI Python 3.12/3.13/3.14, `pip-audit`, Ruff/cobertura e CodeQL passaram.
-- Push pós-merge do PR #1: CI, Dependency Audit, Code Quality e CodeQL passaram.
-- Push da última atualização da `main` (commit `3e3b4e23858506f56f1777dc3a1779fb82807554`) foi disparado; os quatro workflows estavam em fila no momento da última consulta. Verificar runs atuais antes de declarar green pós-merge.
+## Checks no push após o PR #4
+| Workflow | Resultado |
+|---|---|
+| CI — Python 3.12/3.13/3.14 | Sucesso |
+| Code Quality — Ruff/cobertura | Sucesso |
+| Dependency Audit — pip-audit | Sucesso |
+| Gitleaks History Audit | Sucesso |
+| CodeQL | Sucesso |
+
+Evidências:
+- CI: https://github.com/thiago-7712/security-lab/actions/runs/50416252573
+- Code Quality: https://github.com/thiago-7712/security-lab/actions/runs/50416252556
+- Dependency Audit: https://github.com/thiago-7712/security-lab/actions/runs/50416252565
+- Gitleaks: https://github.com/thiago-7712/security-lab/actions/runs/50416252571
+- CodeQL: https://github.com/thiago-7712/security-lab/actions/runs/50416252619
+
+## Resultado Gitleaks — execução válida
+- Data: 18/12/2026.
+- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50416252571
+- Histórico analisado: 6 commits, aproximadamente 76,32 KB.
+- Achados: 0.
+- Resultado: job concluído com sucesso.
+- Relatório: [docs/gitleaks-report.md](gitleaks-report.md).
+- Tentativas anteriores falharam antes de concluir e não foram contabilizadas como scans válidos.
 
 ## Proteção de branch
-- Ruleset `protect-main`: encontrado com enforcement `active`.
-- `conditions.ref_name.include` e `exclude` estavam vazios.
-- `required_status_checks.required_status_checks` estava vazio.
-- `GET /branches?protected=true` retornou lista vazia, sem `main`.
-- A leitura da proteção clássica retornou 403 para a integração.
-- Conclusão: o ruleset existe, mas precisa incluir explicitamente `~DEFAULT_BRANCH` ou `refs/heads/main` e selecionar checks obrigatórios. A integração atual não expõe escrita de rulesets.
+- Ruleset `protect-main`: enforcement `active`.
+- Padrão de inclusão: `~DEFAULT_BRANCH`.
+- O endpoint de branches retorna `main` com `protected: true`.
+- Regras observadas: Pull Request antes de merge, resolução de conversas, histórico linear, bloqueio de exclusão e non-fast-forward.
+- A lista `required_status_checks` continua vazia. A branch está protegida, mas nenhum check específico está configurado como obrigatório.
+- A integração não expõe edição administrativa do ruleset.
 
 ## Controles nativos do GitHub
-- Dependency Review recebeu 403 ao consultar a comparação do Dependency Graph e foi removida do PR #3.
-- `pip-audit` executa nos pull requests e passou.
-- Dependabot alerts/security updates: estado não confirmado nesta revisão.
-- Secret scanning e push protection: estado não confirmado; a integração não oferece a ativação desses controles.
-- Configuração administrativa deve ser verificada diretamente na interface GitHub.
+- Secret Scanning: não verificado nesta revisão.
+- Push Protection: não verificado nesta revisão.
+- Dependabot alerts/security updates: não verificado nesta revisão.
+- Dependency Graph: não verificado; Dependency Review retornou HTTP 403 e foi removida.
+- `pip-audit` segue como controle automatizado de dependências.
 
-## Histórico e Gitleaks
-- O histórico alcançável pelas branches públicas foi reconstruído em dois commits: raiz com o snapshot do código original sem o enunciado/identificadores; commit filho com o estado atual sanitizado.
-- As branches públicas foram realinhadas ao estado novo. Clones antigos precisam ser descartados e recriados.
-- Gitleaks usa `fetch-depth: 0` e `gitleaks git` em container. Duas tentativas falharam antes de concluir: a primeira por range inválido após force-push; a segunda por bloqueio `safe.directory`. Nenhuma delas é um scan válido. Workflow corrigido para configurar diretório seguro e suprimir detalhes; nova execução pendente.
-- Refs internas de PRs integrados e objetos não alcançáveis podem permanecer retidos pelo GitHub até coleta interna; integração não permite editá-los ou solicitar GC.
+## Histórico e limites da sanitização
+- Histórico alcançável pelas branches públicas reconstruído com raiz de código original sem documentos e identificadores antigos, seguido pelo snapshot público sanitizado e commits posteriores de hardening.
+- Branches públicas foram realinhadas; clones antigos devem ser descartados e recriados.
+- Gitleaks analisou as refs e o histórico baixados pelo workflow com `fetch-depth: 0`; não detectou segredos nos 6 commits examinados.
+- Refs internas de PRs integrados, caches e clones antigos podem conservar objetos antigos. A integração não permite apagar refs internas ou solicitar coleta de objetos. Não declarar remoção global garantida.
 
 ## Prioridades
-1. Corrigir o alvo do ruleset e adicionar checks obrigatórios em Settings → Rules → Rulesets.
-2. Habilitar e verificar Secret Scanning, Push Protection, Dependabot alerts/updates e Dependency Graph.
-3. Confirmar o resultado do primeiro Gitleaks pós-reescrita em `docs/gitleaks-report.md`.
-4. Ajustar manualmente o ruleset `protect-main` para incluir `~DEFAULT_BRANCH` e checks obrigatórios; a API ainda retorna `protected: false`.
-5. Habilitar/verificar Secret Scanning, Push Protection e Dependabot alerts/security updates na interface.
-6. Retomar Fase 2: teste e correção de SEC-001/SEC-002 e validação monetária.
-7. Criar ADR-001 e concluir os três tópicos da Fase 3 escolhidos.
+1. Retomar Fase 2: testes e correções de SEC-001/SEC-002 e validação monetária.
+2. Confirmar Secret Scanning, Push Protection e Dependabot alerts/security updates nas configurações do GitHub.
+3. Adicionar checks de CI, `pip-audit`, CodeQL e Ruff à lista `required_status_checks` do ruleset.
+4. Promover hipóteses H-003 a H-010 somente após testes reproduzíveis.
+5. Criar ADR-001 e concluir pelo menos três itens da Fase 3.
 
 ## Regras para futuras sessões
-- Leia este arquivo integralmente e depois leia o README, DESAFIO, RELATORIO, docs/findings, threat-model, architecture, sanitization, github-hardening, todos os ADRs, testes, políticas e workflows relevantes.
+- Leia este arquivo integralmente e depois leia README, DESAFIO, RELATORIO, docs/findings, threat-model, architecture, sanitization, github-hardening, gitleaks-report, todos os ADRs, testes, políticas e workflows relevantes.
 - Trate o estado do GitHub como fonte da verdade para branches, commits, PRs, checks e alertas; este documento é contexto, não substitui verificação ao vivo.
 - Diferencie fato confirmado, hipótese, resultado de teste, limitação de integração e ação manual necessária.
 - Nunca invente uma correção, teste verde, merge, configuração ou alerta.
 - Nunca publique dados internos, credenciais, tokens, chaves, contatos ou identificadores de infraestrutura.
 - Não execute force-push ou reescrita de histórico sem backup e confirmação explícita; não tente simular uma limpeza removendo apenas arquivos da branch atual.
+
+## Privacidade dos metadados de autoria
+- Os commits criados pela integração foram publicados com o e-mail de autoria configurado na conta GitHub. O endereço fica visível nos metadados dos commits, mesmo sem aparecer nos arquivos.
+- Gitleaks não detecta essa classe de dado pessoal; a varredura de 0 achados se refere a padrões de segredos.
+- Para novos commits, habilitar Settings → Emails → Keep my email addresses private e configurar `git config user.email` com o endereço `noreply` fornecido pelo GitHub.
+- Commits anteriores mantêm o endereço utilizado originalmente. A integração não permite definir author/committer customizados para reescrever os commits existentes; portanto, essa exposição permanece pendente de reescrita manual apropriada.
+- Referência oficial: https://docs.github.com/en/account-and-profile/concepts/email-addresses.
