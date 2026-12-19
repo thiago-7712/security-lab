@@ -135,6 +135,11 @@ Evidência: [execução Gitleaks History Audit](https://github.com/thiago-7712/s
 
 O ruleset `protect-main` está ativo e inclui `~DEFAULT_BRANCH`. A API confirma `main` como protegida. As regras observadas exigem Pull Request, resolução de conversas e histórico linear, e bloqueiam exclusão e non-fast-forward. Entretanto, a lista `required_status_checks` está vazia; portanto, os checks passam nos PRs, mas ainda não estão configurados como checks obrigatórios da regra. Consulte [docs/github-hardening.md](docs/github-hardening.md).
 
+### Metadados de autoria dos commits
+
+A revisão dos objetos Git identificou que os commits criados por operações web da integração usam o e-mail de autoria configurado na conta GitHub. Esse endereço fica visível nos metadados públicos dos commits; não aparece no conteúdo dos arquivos e não foi sinalizado pelo Gitleaks, que é um scanner de segredos e não de dados pessoais.
+
+Para novos commits, habilitar **Settings → Emails → Keep my email addresses private** e configurar o Git local para usar o endereço `noreply` fornecido pelo GitHub. Os commits anteriores mantêm o e-mail usado originalmente. A integração atual não permite definir author/committer customizados na criação de commits; a alteração dos metadados históricos exige reescrita adicional por uma ferramenta que suporte esses campos. Referência: https://docs.github.com/en/account-and-profile/concepts/email-addresses.
 ### Controles nativos ainda não verificados
 
 Secret Scanning, Push Protection, Dependabot alerts/security updates e Dependency Graph precisam ser conferidos em Settings → Code security and analysis. A integração não confirmou o estado. `pip-audit` segue como controle automatizado de dependências.
