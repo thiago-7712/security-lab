@@ -1,6 +1,6 @@
 # Relatório de Segurança — Execution Authority Security Lab
 
-`Relatório parcial — Fase 1 concluída documentalmente; Fases 2 e 3 pendentes. Atualizado em 18/12/2026.`
+> Relatório parcial — Fase 1 concluída documentalmente; Fases 2 e 3 pendentes. Atualizado em 18/12/2026.
 
 ## Progresso estimado
 
