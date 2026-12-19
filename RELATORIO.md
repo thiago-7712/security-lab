@@ -54,7 +54,7 @@ Premissa: o modelo pode propor, mas não concede autoridade. O PEP deve executar
 ## Achados confirmados
 
 ### SEC-001 — Chave pública do recibo não é ancorada em fonte confiável
-- **Local:** `minirex/receipt.py:44-50`.
+- **Local:** `minirex/receipt.py:40-46`.
 - **Severidade preliminar:** Alta.
 - **Estado:** reproduzido; não corrigido.
 
@@ -67,7 +67,7 @@ Premissa: o modelo pode propor, mas não concede autoridade. O PEP deve executar
 **Evidência:** `tests/test_ataques.py::test_recibo_com_chave_publica_do_atacante_deve_ser_rejeitado` falha com `assert not True`.
 
 ### SEC-002 — Chave Pix não vinculada ao hash da ação
-- **Local:** `minirex/receipt.py:21-23` e `minirex/pep.py:22-27`.
+- **Local:** `minirex/receipt.py:19-21` e `minirex/pep.py:21-27`.
 - **Severidade preliminar:** Alta.
 - **Estado:** reproduzido; não corrigido.
 
@@ -81,13 +81,13 @@ Premissa: o modelo pode propor, mas não concede autoridade. O PEP deve executar
 
 | ID | Local | Hipótese | Evidência necessária |
 |---|---|---|---|
-| H-003 | `domain.py:16-18` | `float` e `int()` podem imprecisar/truncar valores monetários | Casos com casas decimais excedentes e fronteiras |
+| H-003 | `domain.py:15-17` | `float` e `int()` podem imprecisar/truncar valores monetários | Casos com casas decimais excedentes e fronteiras |
 | H-004 | `domain.py:21-29`, `pdp.py` | Zero, negativos e campos inválidos podem ser aceitos | Testes de parse e decisão |
 | H-005 | `policy.py:7-11`, `pdp.py` | Política ausente/inválida pode causar fail-open | Arquivo ausente/JSON inválido e proposta fora do limite |
 | H-006 | `webhook.py:10-13` | Token ausente desativa autenticação | Teste com variável de ambiente removida |
 | H-007 | `pep.py:24-28` | Check-and-set de replay pode sofrer corrida | Teste com threads e mesmo recibo |
 | H-008 | `pep.py:11,24-28` | Estado de replay em memória se perde em nova instância | Repetição entre instâncias PEP |
-| H-009 | `ledger.py:17-22`, `pep.py:27-28` | Timeout após efeito pode permitir duplicidade | Repetição com `timeout_after_effect=True` |
+| H-009 | `ledger.py:17-20`, `pep.py:27-28` | Timeout após efeito pode permitir duplicidade | Repetição com `timeout_after_effect=True` |
 | H-010 | `pdp.py:5-16`, `policy.json:3` | Moeda da proposta pode divergir da moeda da política | Proposta em moeda diferente de BRL |
 
 ## Política IAM do Observer
@@ -127,7 +127,7 @@ Ainda não iniciados. A Fase 2 deve corrigir pelo menos quatro problemas, inclui
 
 ### Resultado Gitleaks — 18/12/2026
 
-A execução inicial válida analisou 6 commits e encontrou zero achados. Após o merge documental do PR #5, uma segunda varredura de histórico completo analisou 20 commits (aproximadamente 114,84 KB) e também encontrou zero achados. O resultado mais recente é o registrado abaixo; ambas as execuções usaram `fetch-depth: 0`.
+A sequência válida de varreduras analisou 6 commits inicialmente, 20 após o PR #5, 22 após o PR #6 e, mais recentemente, 24 commits após o PR #7. Todas as execuções válidas encontraram zero achados e usaram `fetch-depth: 0`.
 
 | Métrica | Resultado |
 |---|---:|
@@ -136,7 +136,7 @@ A execução inicial válida analisou 6 commits e encontrou zero achados. Após 
 | Achados de segredo | **0** |
 | Job | Sucesso |
 
-Evidência: [execução Gitleaks History Audit](https://github.com/thiago-7712/security-lab/actions/runs/50417387825). O workflow usou redaction, apagou o relatório detalhado durante o job e publicou apenas a contagem agregada.
+Evidência mais recente: [execução Gitleaks History Audit](https://github.com/thiago-7712/security-lab/actions/runs/50417760229). O workflow examinou 24 commits, aproximadamente 127,72 KB, encontrou 0 achados e publicou apenas a contagem agregada; o relatório detalhado foi removido durante o job.
 
 **Interpretação e limite:** não foram detectados padrões de segredos no histórico e nas refs que foram baixados pelo workflow. Gitleaks é um scanner de segredos; não detecta necessariamente nomes de organizações, contatos, arquitetura confidencial ou autorização para publicar documentos. Refs internas de PRs já integrados, caches e clones antigos podem conservar objetos anteriores fora do histórico baixado. Clones antigos devem ser descartados e recriados. A reconstrução das branches públicas não garante coleta imediata dos objetos internos do GitHub.
 
