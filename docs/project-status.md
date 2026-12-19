@@ -15,7 +15,7 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 
 ## Progresso estimado do desafio
 
-<badge>31% de conclusão estimada</badge>
+**31% de conclusão estimada**
 
 **Estimativa de trabalho, não previsão de nota nem garantia de aprovação.** O percentual considera as fases e entregáveis do enunciado, com pesos internos para dar visibilidade ao que falta:
 
