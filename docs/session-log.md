@@ -40,3 +40,12 @@ Cada entrada deve registrar data, escopo, comandos/testes ou checks observados, 
 - O workflow agora injeta `safe.directory=/github/workspace` via variáveis de configuração Git para o container.
 - A etapa de resumo só publica a contagem agregada se o scanner terminar com sucesso; em caso de falha de execução, não publica `0` como se fosse resultado válido.
 - O comando usa `--redact` e `--exit-code 0`; uma etapa separada falha o job se a contagem reportada for maior que zero.
+
+## 18/12/2026 — Resultado validado do Gitleaks e proteção da main
+- PR #4 integrou a correção do workflow Gitleaks após CI nos três runtimes Python, Code Quality, Dependency Audit e CodeQL aprovados.
+- A execução pós-merge do Gitleaks History Audit concluiu com sucesso: 6 commits analisados, aproximadamente 76,32 KB e zero achados.
+- O job publicou apenas a contagem agregada; o relatório detalhado foi apagado durante a execução.
+- No push após o PR #4, CI, Code Quality, Dependency Audit e Gitleaks passaram. CodeQL estava em execução na última consulta.
+- O ruleset protect-main inclui ~DEFAULT_BRANCH e a API confirma main como protegida. A lista de status checks obrigatórios continua vazia.
+- Documentados os limites: Gitleaks não detecta nomes/segredos contextuais não estruturados; refs internas de PR, caches e clones antigos podem reter objetos.
+- Criado docs/gitleaks-report.md e atualizados README, RELATORIO, github-hardening, sanitization e project-status.
