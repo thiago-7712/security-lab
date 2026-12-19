@@ -1,6 +1,6 @@
 # Execution Authority Security Lab
 
-**Status:** Em andamento — Fase 1 · **Escopo:** laboratório local · **Linguagem:** Python
+**Status:** Fase 1 concluída documentalmente; Fase 2 pendente · **Progresso estimado:** 31% · **Escopo:** laboratório local · **Linguagem:** Python
 
 > Avaliação de segurança de uma arquitetura didática de autoridade de execução: modelagem de ameaças, testes adversariais, recibos assinados, validação monetária, prevenção de replay, concorrência, conciliação e menor privilégio.
 
@@ -15,7 +15,7 @@ O repositório registra uma análise educacional e independente de uma implement
 | Atividade | Situação |
 |---|---|
 | Leitura dos módulos e políticas | Concluída |
-| Modelo de ameaças | Inicial, em consolidação |
+| Modelo de ameaças | Concluído documentalmente; cenários ainda precisam de testes |
 | SEC-001 — chave pública do recibo não ancorada | Reproduzido |
 | SEC-002 — chave Pix fora do hash da ação | Reproduzido |
 | Demais hipóteses | Em validação |
@@ -23,7 +23,7 @@ O repositório registra uma análise educacional e independente de uma implement
 | Workflows complementares | Integrados à `main` |
 | Atualizações Dependabot | PRs #1 e #2 integrados após checks aprovados |
 | Sanitização do histórico público | Branches públicas reconstruídas |
-| Gitleaks — histórico completo | 22 commits analisados; 0 achados |
+| Gitleaks — histórico completo | 24 commits analisados; 0 achados |
 | Proteção da branch principal | Ativa; `main` protegida, mas sem checks obrigatórios configurados |
 
 ### Evidências reproduzidas
@@ -106,21 +106,26 @@ Estado observado na baseline inicial: 7 testes originais aprovados e 1 teste adv
 - Dependency Audit: `pip-audit` em pull requests, pushes na `main`, agenda semanal e execução manual.
 - GitHub CodeQL: análise estática de segurança para Python.
 - Code Quality: Ruff e cobertura informativa da baseline.
-- Gitleaks History Audit: executa em cada push para `main` e também manualmente. A varredura mais recente analisou 22 commits (aprox. 122,63 KB) e encontrou 0 segredos; veja docs/gitleaks-report.md.
+- Gitleaks History Audit: executa em cada push para `main` e também manualmente. A varredura mais recente analisou 24 commits (aprox. 127,72 KB) e encontrou 0 segredos; veja docs/gitleaks-report.md.
 - Dependabot: atualizações semanais; PRs #1 (`cryptography`) e #2 (`pytest`) foram integrados após CI, auditoria de dependências, qualidade e CodeQL aprovados.
 - A Dependency Review Action foi testada, mas removida após HTTP 403 na API Dependency Graph; `pip-audit` continua como controle de dependências em pull requests.
 
-O PR #4 integrou a correção do scanner. O ruleset `protect-main` está ativo e o GitHub confirma `main` como protegida; a lista de checks obrigatórios ainda está vazia. O histórico público das branches foi reconstruído; clones antigos devem ser descartados e recriados. Consulte [estado completo](docs/project-status.md), [resultado do Gitleaks](docs/gitleaks-report.md), [sanitização](docs/sanitization.md) e [hardening do GitHub](docs/github-hardening.md).
+Os PRs #4 a #7 consolidaram correções e registros de hardening/documentação; a execução Gitleaks mais recente analisou 24 commits e encontrou 0 achados. O ruleset `protect-main` está ativo e o GitHub confirma `main` como protegida; a lista de checks obrigatórios ainda está vazia. O histórico público das branches foi reconstruído; clones antigos devem ser descartados e recriados. Consulte [estado completo](docs/project-status.md), [resultado do Gitleaks](docs/gitleaks-report.md), [sanitização](docs/sanitization.md) e [hardening do GitHub](docs/github-hardening.md).
 
-## Roadmap
+## Progresso e roadmap
 
-- [x] Ler o código, política e IAM policy.
-- [x] Reproduzir SEC-001 e SEC-002.
-- [ ] Concluir modelo de ameaças e pelo menos seis problemas.
-- [ ] Testes adversariais para os achados.
-- [ ] Corrigir pelo menos quatro problemas, incluindo dinheiro e assinatura.
-- [ ] Validar concorrência, timeout pós-efeito e Observer.
-- [ ] ADR-001, relatório final e apresentação.
+**Estimativa atual: 31%** (estimativa de andamento, não previsão de nota).
+
+- [x] Ler módulos Python, testes e políticas relevantes.
+- [x] Documentar ativos, atores e fronteiras de confiança.
+- [x] Identificar SEC-001/SEC-002 e catalogar hipóteses H-003 a H-010.
+- [ ] Criar testes pytest permanentes para todos os achados/candidatos.
+- [ ] Corrigir pelo menos quatro problemas, incluindo assinatura confiável e validação monetária.
+- [ ] Manter os sete testes originais e fazer toda a suíte passar após as correções.
+- [ ] Implementar pelo menos três dos quatro desafios avançados.
+- [ ] Criar `docs/ADR-001.md`, relatório final, apresentação e mnemônica de revisão.
+
+A CI atual executa somente os sete testes originais; o teste adversarial SEC-001 ainda falha intencionalmente e SEC-002 ainda não tem teste pytest permanente.
 
 ## English summary
 

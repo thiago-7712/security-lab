@@ -1,101 +1,148 @@
 # Estado canônico do projeto
 
-> Última revisão: 18/12/2026. Use este documento como ponto de partida para qualquer sessão ou revisão automatizada. Ele resume o estado observado; confirme tudo contra o GitHub antes de afirmar que algo mudou.
+> Última revisão: 18/12/2026. Fonte de contexto para a próxima sessão; confirme branches, PRs e Actions no GitHub antes de declarar mudanças posteriores.
 
 ## Identificação e escopo
-- Repositório: https://github.com/thiago-7712/security-lab
-- Projeto público e educacional, executado localmente com dados sintéticos.
+
+- Repositório técnico: https://github.com/thiago-7712/security-lab
+- Projeto educacional e local, com dados sintéticos.
 - O ledger é simulado; não há integração com dinheiro real, sistemas de produção ou contas cloud.
-- Manter nomes, contatos, endpoints, contas, tokens, chaves e identificadores não públicos fora da versão pública.
+- A cópia pública foi sanitizada. Não inserir nomes, contatos, endpoints, contas, tokens, chaves ou identificadores não públicos.
 
 ## Objetivo técnico
-Avaliar a separação entre proposta, decisão, recibo assinado, execução e conciliação. O modelo pode propor; a política determinística decide; o PEP só deve executar a ação completa e autenticada aprovada pelo PDP.
 
-## Estado da entrega
-- Fase 1: leitura e análise inicial realizadas; modelo de ameaças em consolidação.
-- SEC-001: confirmado por reprodução. A chave pública fornecida no recibo não está ancorada em fonte confiável.
-- SEC-002: confirmado por reprodução. `pix_key` não está incluída no hash da ação, permitindo divergência entre destino autorizado e executado.
-- H-003 a H-010: hipóteses ainda não promovidas a achados confirmados.
-- Fase 2: correções ainda não iniciadas.
-- Fase 3: concorrência, IA/entrada não confiável, timeout pós-efeito e Observer ainda precisam de testes/decisão; criar `docs/ADR-001.md`.
-- Testes locais conhecidos: 7 testes originais passaram; 1 teste adversarial de SEC-001 falha intencionalmente na Fase 1. Não declarar a suíte completa verde.
+Avaliar a separação entre proposta, decisão, recibo assinado, execução e conciliação. O modelo pode propor; o PDP decide por política determinística; o PEP deve executar somente a ação integralmente autorizada, autenticada, válida e ainda não consumida.
 
-## Workflows e atualizações de dependências integrados à main
-- PR #3: workflows complementares integrados.
-- PR #1 Dependabot: `cryptography>=51.0.1` — integrado após CI e `pip-audit` aprovados.
-- PR #2 Dependabot: `pytest>=9.2.0` — integrado após reconciliar conflito; CI, `pip-audit`, Code Quality e CodeQL passaram.
-- PR #4: correção do workflow Gitleaks integrada após CI, Dependency Audit, Code Quality e CodeQL aprovados.
-- PR #5: atualização documental do resultado Gitleaks, da sanitização, da proteção de `main` e da privacidade dos metadados de autoria — integrado.
-- PR #6: atualização do relatório Gitleaks para a segunda varredura completa — integrado.
-- `requirements.txt` na `main`: `cryptography>=51.0.1` e `pytest>=9.2.0`.
-- Workflows ativos: CI, CodeQL, Dependency Audit, Code Quality e Gitleaks History Audit.
-- Dependency Review Action foi removida após HTTP 403 no Dependency Graph; `pip-audit` permanece como auditoria de dependências em PRs.
-- PRs #1 a #4 estão fechados; PR #4 foi integrado por squash.
+## Progresso estimado do desafio
 
-## Checks no push após o PR #4
-| Workflow | Resultado |
-|---|---|
-| CI — Python 3.12/3.13/3.14 | Sucesso |
-| Code Quality — Ruff/cobertura | Sucesso |
-| Dependency Audit — pip-audit | Sucesso |
-| Gitleaks History Audit | Sucesso |
-| CodeQL | Sucesso |
+**31% de conclusão estimada**
 
-Evidências:
-- CI: https://github.com/thiago-7712/security-lab/actions/runs/50416252573
-- Code Quality: https://github.com/thiago-7712/security-lab/actions/runs/50416252556
-- Dependency Audit: https://github.com/thiago-7712/security-lab/actions/runs/50416252565
-- Gitleaks: https://github.com/thiago-7712/security-lab/actions/runs/50416252571
-- CodeQL: https://github.com/thiago-7712/security-lab/actions/runs/50416252619
+**Estimativa de trabalho, não previsão de nota nem garantia de aprovação.** O percentual considera as fases e entregáveis do enunciado, com pesos internos para dar visibilidade ao que falta:
 
-## Resultado Gitleaks — execução válida
-- Data: 18/12/2026.
-- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50417387825
-- Histórico analisado na execução mais recente: 22 commits, aproximadamente 122,63 KB.
-- Achados: 0.
-- Resultado: job concluído com sucesso.
-- Relatório: [docs/gitleaks-report.md](gitleaks-report.md).
-- Tentativas anteriores falharam antes de concluir e não foram contabilizadas como scans válidos.
+| Bloco | Peso adotado | Progresso do bloco | Contribuição |
+|---|---:|---:|---:|
+| Fase 1 — reconhecimento | 25% | 100% | 25,00 p.p. |
+| Fase 2 — testes e correções | 45% | 5% | 2,25 p.p. |
+| Fase 3 — desafios avançados | 20% | 0% | 0,00 p.p. |
+| Entrega, CI e apresentação | 10% | 40% | 4,00 p.p. |
+| **Total aproximado** | **100%** |  | **31,25% ≈ 31%** |
 
-## Proteção de branch
-- Ruleset `protect-main`: enforcement `active`.
-- Padrão de inclusão: `~DEFAULT_BRANCH`.
-- O endpoint de branches retorna `main` com `protected: true`.
-- Regras observadas: Pull Request antes de merge, resolução de conversas, histórico linear, bloqueio de exclusão e non-fast-forward.
-- A lista `required_status_checks` continua vazia. A branch está protegida, mas nenhum check específico está configurado como obrigatório.
-- A integração não expõe edição administrativa do ruleset.
+### Fase 1 — Reconhecimento: concluída documentalmente
 
-## Controles nativos do GitHub
-- Secret Scanning: não verificado nesta revisão.
-- Push Protection: não verificado nesta revisão.
-- Dependabot alerts/security updates: não verificado nesta revisão.
-- Dependency Graph: não verificado; Dependency Review retornou HTTP 403 e foi removida.
-- `pip-audit` segue como controle automatizado de dependências.
+- Leitura dos módulos Python, testes e arquivos de política relevantes.
+- Modelo de ameaças com ativos, atores, fronteiras de confiança e cenários.
+- Dois problemas reproduzidos: SEC-001 e SEC-002.
+- Oito hipóteses/candidatos adicionais catalogados com localização, cenário, severidade preliminar e evidência que falta.
+- As hipóteses não devem ser apresentadas como reproduzidas. A documentação distingue inspeção estática, reprodução manual e teste automatizado.
 
-## Histórico e limites da sanitização
-- Histórico alcançável pelas branches públicas reconstruído com raiz de código original sem documentos e identificadores antigos, seguido pelo snapshot público sanitizado e commits posteriores de hardening.
-- Branches públicas foram realinhadas; clones antigos devem ser descartados e recriados.
-- Gitleaks analisou as refs e o histórico baixados pelo workflow com `fetch-depth: 0`; a execução mais recente examinou 20 commits e não detectou segredos.
-- Refs internas de PRs integrados, caches e clones antigos podem conservar objetos antigos. A integração não permite apagar refs internas ou solicitar coleta de objetos. Não declarar remoção global garantida.
+### Fase 2 — Prova e correção: praticamente pendente
 
-## Prioridades
-1. Retomar Fase 2: testes e correções de SEC-001/SEC-002 e validação monetária.
-2. Confirmar Secret Scanning, Push Protection e Dependabot alerts/security updates nas configurações do GitHub.
-3. Adicionar checks de CI, `pip-audit`, CodeQL e Ruff à lista `required_status_checks` do ruleset.
-4. Promover hipóteses H-003 a H-010 somente após testes reproduzíveis.
-5. Criar ADR-001 e concluir pelo menos três itens da Fase 3.
+- SEC-001 tem um teste adversarial permanente em `tests/test_ataques.py`; atualmente ele falha porque a vulnerabilidade ainda existe.
+- SEC-002 foi reproduzido em execução local, mas ainda não há teste pytest permanente correspondente.
+- H-003 a H-010 ainda precisam de testes automatizados.
+- Nenhuma correção da Fase 2 foi integrada.
+- São obrigatórias pelo menos quatro correções, incluindo validação monetária e verificação confiável da assinatura.
+- Depois das correções, todos os testes de ataque e os sete testes originais devem passar; nenhum teste pode ser removido ou enfraquecido.
+
+### Fase 3 — Desafios avançados: não iniciada
+
+O enunciado exige pelo menos três dos quatro tópicos. Planejamento recomendado, ainda não executado:
+
+- A — Concorrência e consumo atômico do recibo.
+- C — Timeout após o efeito, idempotência e conciliação.
+- D — Observer, menor privilégio e prova de não interferência.
+
+O tópico B — entrada não confiável/instruções maliciosas — permanece uma alternativa relevante. Registrar a escolha final e seus motivos no ADR. O arquivo `docs/ADR-001.md` ainda não existe.
+
+### Entrega e apresentação
+
+- README técnico, relatório preliminar, modelo de ameaças, registro de achados e histórico de sessão existem.
+- Histórico público das branches foi reconstruído e a sanitização foi documentada.
+- Workflows de CI, CodeQL, Ruff, `pip-audit` e Gitleaks estão integrados e passaram no último push.
+- A CI executa somente os sete testes originais enquanto a Fase 2 não estiver concluída.
+- ADR, suíte completa de testes de ataque, relatório final, apresentação técnica e mnemônica final de revisão continuam pendentes.
+
+## Achados técnicos atuais
+
+### Reproduzidos
+
+- **SEC-001 — Alta preliminar:** `verify()` aceita a chave pública fornecida pelo próprio recibo, sem ancorá-la em uma fonte confiável. O teste adversarial consegue transformar um recibo DENY em ALLOW e obter `verify() == True`.
+- **SEC-002 — Alta preliminar:** `action_hash()` omite `pix_key`, embora o PEP use esse campo no efeito. A reprodução manual executou a chave alterada no ledger simulado.
+
+### Candidatos identificados por inspeção, ainda sem teste de confirmação
+
+- **H-003:** conversão monetária usa `float` e `int()`, com risco de truncamento de centavos.
+- **H-004:** zero e valores negativos não são rejeitados explicitamente pelo fluxo de validação.
+- **H-005:** política ausente ou JSON inválido resulta em dicionário vazio; em conjunto com o PDP, isso pode produzir ALLOW sem as restrições esperadas.
+- **H-006:** ausência de `MINIREX_WEBHOOK_TOKEN` faz a validação condicional do token ser ignorada.
+- **H-007:** verificação e gravação do recibo consumido não são atômicas entre threads.
+- **H-008:** o conjunto de recibos usados vive apenas na instância do PEP e não é compartilhado entre instâncias/reinícios.
+- **H-009:** o ledger pode registrar o efeito e depois lançar timeout; como o PEP não marca o recibo como usado após a exceção, uma repetição pode gerar novo efeito.
+- **H-010:** o PDP não compara a moeda da proposta com a moeda BRL da política.
+
+Detalhes, cenários, severidades preliminares e testes pendentes: [docs/findings.md](findings.md). Modelo: [docs/threat-model.md](threat-model.md).
+
+## GitHub, hardening e histórico
+
+- Branch atual principal verificada: `main`, commit `f8532c970c69a43b059ad9488bb8d4d37c5cfc41` (estado observado antes desta atualização documental).
+- PRs documentais #5, #6 e #7 integrados; sem PRs abertos na consulta.
+- Ruleset `protect-main` ativo; `main` protegida. Exige PR, resolução de conversas e histórico linear, mas `required_status_checks` continua vazio.
+- Secret Scanning, Push Protection, Dependabot alerts/security updates e Dependency Graph: estado não confirmado pela integração.
+- Dependency Review Action foi removida após HTTP 403; isso não demonstra vulnerabilidade. `pip-audit` permanece no workflow.
+- Clones antigos devem ser descartados e recriados após a reconstrução do histórico público.
+
+### Gitleaks — resultado mais recente validado
+
+- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50417760229
+- Histórico analisado: **24 commits**, aproximadamente **127,72 KB**.
+- Resultado: **0 achados**, job concluído com sucesso.
+- O relatório detalhado foi usado apenas localmente para contar achados e removido; o job publica a contagem agregada.
+- Limite: o scan cobre o histórico/ref alcançável baixado pelo workflow, não garante remoção de refs internas, caches ou clones antigos. Gitleaks detecta padrões de segredos, não dados pessoais ou autorização para divulgação.
+
+### Workflows no último push para main verificado
+
+| Controle | Execução | Resultado |
+|---|---|---|
+| CI — pytest 3.12, 3.13 e 3.14 (baseline original) | [50417760369](https://github.com/thiago-7712/security-lab/actions/runs/50417760369) | Sucesso |
+| CodeQL — Analyze Python | [50417760329](https://github.com/thiago-7712/security-lab/actions/runs/50417760329) | Sucesso |
+| Code Quality — Ruff e cobertura baseline | [50417760319](https://github.com/thiago-7712/security-lab/actions/runs/50417760319) | Sucesso |
+| Dependency Audit — pip-audit | [50417760309](https://github.com/thiago-7712/security-lab/actions/runs/50417760309) | Sucesso |
+| Gitleaks History Audit | [50417760229](https://github.com/thiago-7712/security-lab/actions/runs/50417760229) | Sucesso |
+
+**Atenção:** sucesso da CI significa que os sete testes originais da baseline passaram. Não significa que os ataques já foram corrigidos ou que a suíte adversarial completa passou.
+
+## Perfil GitHub e portfólio
+
+- README de apresentação publicado em https://github.com/thiago-7712/Thiago-7712.
+- O README direciona para o perfil https://github.com/thiago-7712 e para o projeto técnico `security-lab`.
+- A preferência de e-mail privado foi habilitada pelo usuário. O commit do README de perfil foi verificado com endereço GitHub `noreply`.
+- Commits históricos anteriores em `security-lab` ainda podem conservar metadados de autoria antigos; a preferência não reescreve commits passados.
+- Bio, foto, localização, LinkedIn e repositórios fixados: não foram confirmados nesta revisão.
+
+A construção do portfólio é complementar e **não aumenta o percentual técnico do desafio** por si só.
+
+## Próximas ações em ordem
+
+1. Criar testes pytest para SEC-002 e H-003 a H-010; manter SEC-001 como teste de regressão.
+2. Corrigir pelo menos quatro problemas, obrigatoriamente assinatura confiável e validação monetária. Não enfraquecer os testes.
+3. Reexecutar os sete testes originais e toda a suíte adversarial; atualizar a CI para executar a suíte completa.
+4. Implementar e documentar pelo menos três desafios da Fase 3; recomendação inicial: A, C e D.
+5. Criar `docs/ADR-001.md` com contexto, decisão, alternativas descartadas e consequências.
+6. Atualizar `RELATORIO.md` com evidências antes/depois, riscos residuais, resultados dos testes e limites.
+7. Preparar apresentação e, somente após a conclusão técnica, a mnemônica final com perguntas e respostas curtas para revisão.
 
 ## Regras para futuras sessões
-- Leia este arquivo integralmente e depois leia README, DESAFIO, RELATORIO, docs/findings, threat-model, architecture, sanitization, github-hardening, gitleaks-report, todos os ADRs, testes, políticas e workflows relevantes.
-- Trate o estado do GitHub como fonte da verdade para branches, commits, PRs, checks e alertas; este documento é contexto, não substitui verificação ao vivo.
-- Diferencie fato confirmado, hipótese, resultado de teste, limitação de integração e ação manual necessária.
-- Nunca invente uma correção, teste verde, merge, configuração ou alerta.
-- Nunca publique dados internos, credenciais, tokens, chaves, contatos ou identificadores de infraestrutura.
-- Não execute force-push ou reescrita de histórico sem backup e confirmação explícita; não tente simular uma limpeza removendo apenas arquivos da branch atual.
+
+- Ler este arquivo, `DESAFIO.md`, README, `RELATORIO.md`, findings, threat-model, architecture, testes, políticas e workflows.
+- Separar fato confirmado, reprodução manual, teste automatizado, hipótese, falso positivo e item não testado.
+- Nunca afirmar correção sem teste de regressão reproduzível.
+- Nunca declarar aprovação garantida; o percentual aqui é estimativa de andamento.
+- Não publicar credenciais, dados reais ou informações internas.
+- Não reescrever histórico nem executar force-push sem backup e autorização explícita.
 
 ## Privacidade dos metadados de autoria
-- Os commits criados pela integração foram publicados com o e-mail de autoria configurado na conta GitHub. O endereço fica visível nos metadados dos commits, mesmo sem aparecer nos arquivos.
-- Gitleaks não detecta essa classe de dado pessoal; a varredura de 0 achados se refere a padrões de segredos.
-- Para novos commits, habilitar Settings → Emails → Keep my email addresses private e configurar `git config user.email` com o endereço `noreply` fornecido pelo GitHub.
-- Commits anteriores mantêm o endereço utilizado originalmente. A integração não permite definir author/committer customizados para reescrever os commits existentes; portanto, essa exposição permanece pendente de reescrita manual apropriada.
-- Referência oficial: https://docs.github.com/en/account-and-profile/concepts/email-addresses.
+
+- A preferência de privacidade de e-mail foi ativada; um commit novo no repositório de perfil confirma uso do endereço `noreply`.
+- Commits anteriores de `security-lab` permanecem com seus metadados originais; a alteração da preferência não os modifica.
+- Gitleaks não é scanner de dados pessoais.
+- Referência: https://docs.github.com/en/account-and-profile/concepts/email-addresses.
