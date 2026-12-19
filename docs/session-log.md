@@ -45,7 +45,14 @@ Cada entrada deve registrar data, escopo, comandos/testes ou checks observados, 
 - PR #4 integrou a correção do workflow Gitleaks após CI nos três runtimes Python, Code Quality, Dependency Audit e CodeQL aprovados.
 - A execução pós-merge do Gitleaks History Audit concluiu com sucesso: 6 commits analisados, aproximadamente 76,32 KB e zero achados.
 - O job publicou apenas a contagem agregada; o relatório detalhado foi apagado durante a execução.
-- No push após o PR #4, CI, Code Quality, Dependency Audit e Gitleaks passaram. CodeQL estava em execução na última consulta.
+- No push após o PR #4, CI, Code Quality, Dependency Audit, Gitleaks e CodeQL passaram.
 - O ruleset protect-main inclui ~DEFAULT_BRANCH e a API confirma main como protegida. A lista de status checks obrigatórios continua vazia.
 - Documentados os limites: Gitleaks não detecta nomes/segredos contextuais não estruturados; refs internas de PR, caches e clones antigos podem reter objetos.
 - Criado docs/gitleaks-report.md e atualizados README, RELATORIO, github-hardening, sanitization e project-status.
+
+## 18/12/2026 — Revisão dos metadados de autoria
+- A revisão dos objetos Git identificou que os commits criados pela integração carregam o e-mail de autoria configurado na conta GitHub.
+- Esse dado está nos metadados públicos dos commits, não no conteúdo dos arquivos; Gitleaks não é um scanner de dados pessoais e não o sinalizou.
+- A integração disponível não expõe campos author/committer customizados para reescrever essa informação nos commits existentes.
+- Para commits futuros, habilitar Settings → Emails → Keep my email addresses private e configurar o Git local para usar o endereço `noreply` fornecido pelo GitHub. Commits antigos mantêm o e-mail anterior, mesmo após alterar a preferência.
+- A mudança dos metadados históricos exigiria nova reescrita do histórico com ferramenta/credencial que permita definir author e committer; não foi executada por esta integração.
