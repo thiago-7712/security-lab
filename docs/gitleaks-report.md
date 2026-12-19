@@ -18,7 +18,7 @@
 | Achados de segredo | **0** |
 | Resultado do scanner/job | **Sucesso** |
 
-O log da execução registra “39 commits/refs alcançáveis scanned”, “scanned ~127723 bytes”, “no leaks found” e “Gitleaks findings: 0”. O relatório detalhado foi usado apenas para obter a contagem agregada e removido durante o job. Nenhum valor de achado foi publicado.
+O log da execução registra “39 commits scanned”, “scanned ~197195 bytes”, “no leaks found” e “Gitleaks findings: 0”. O relatório detalhado foi usado apenas para obter a contagem agregada e removido durante o job. Nenhum valor de achado foi publicado.
 
 ## Histórico de execuções válidas
 
