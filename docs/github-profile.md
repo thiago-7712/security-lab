@@ -1,47 +1,38 @@
-# Preparação do perfil GitHub
+# Perfil GitHub e portfólio
 
-## Foto
-- Foto atual, nítida e quadrada.
-- Rosto e ombros, iluminação frontal e fundo neutro.
-- Evitar logos, crachás e informações de ambientes internos.
+> Estado observado em 18/12/2026. Este documento registra os elementos de apresentação; não confundir com a conclusão técnica do mini-REX.
+
+## Perfil público
+
+- Perfil: https://github.com/thiago-7712
+- Repositório especial de apresentação criado: https://github.com/thiago-7712/Thiago-7712
+- README profissional publicado na raiz do repositório, com seções de apresentação, foco técnico, ferramentas em aprendizado, projeto em destaque e princípios de trabalho.
+- O README direciona para o perfil principal e para o projeto `security-lab`.
+- O nome público “Thiago” foi informado como já configurado pelo titular.
+- A preferência GitHub de manter endereço de e-mail privado foi habilitada pelo titular. O commit do README de perfil foi verificado com endereço GitHub `noreply`.
 
 ## Bio sugerida
-> Estudante de Cibersegurança | Foco em Segurança Ofensiva e Pentest | Python, Linux, Redes e Segurança de Aplicações em desenvolvimento
 
-English:
-> Cybersecurity student | Offensive Security & Pentesting | Building foundations in Python, Linux, Networking and Application Security
+> Cybersecurity | Offensive Security & Pentesting | Python, Linux & Networking
 
-## Profile README
-Crie um repositório público com o mesmo nome exato do username e adicione um README.md na raiz.
+**Estado:** texto preparado; não foi possível confirmar por esta integração se a Bio foi gravada no campo de perfil.
 
-Modelo:
-```markdown
-# Olá, eu sou o Thiago 👋
+## Orientação visual e de conteúdo
 
-Estudante de Cibersegurança, interessado em Segurança Ofensiva, Pentest e Segurança de Aplicações.
+- Manter apresentação clara, sem atribuir cargos, estágios, experiência ou certificações não confirmados.
+- Usar foto profissional nítida, sem elementos que exponham ambientes ou informações privadas.
+- Fixar somente projetos com conteúdo real e documentação suficiente. `security-lab` pode ser destacado como projeto em andamento, não como auditoria concluída.
+- Acrescentar LinkedIn ou website apenas quando o endereço estiver confirmado.
+- Localização e demais dados são opcionais; priorizar privacidade.
 
-Estou construindo uma base prática em Linux, redes, Python e segurança de aplicações, com foco em identificar problemas, validar evidências e documentar correções com responsabilidade.
+## Checklist restante
 
-## Foco atual
-- Segurança Ofensiva e fundamentos de Pentest
-- Segurança Web e APIs
-- Linux, redes e Python
-- Modelagem de ameaças e testes de segurança
+- [x] Repositório especial de apresentação criado e público.
+- [x] README profissional publicado e verificado.
+- [x] README contém links para perfil e projeto `security-lab`.
+- [x] Preferência de e-mail privado ativada e uso de `noreply` confirmado em commit novo.
+- [ ] Bio aplicada ao campo do perfil (não confirmada).
+- [ ] Foto e links sociais revisados pelo titular.
+- [ ] `security-lab` fixado entre os repositórios destacados (não confirmado).
 
-## Projetos
-- Execution Authority Security Lab — análise de segurança de um laboratório sintético com modelagem de ameaças e testes adversariais.
-
-## Como trabalho
-- Escopo autorizado e ambientes controlados
-- Evidência antes de conclusões
-- Separação entre fatos, hipóteses e limitações
-```
-
-Só divulgue vínculos, cargos e datas depois do início formal e com autorização para divulgação. Use o título oficial e informações corretas.
-
-## Checklist
-- [ ] Foto e bio revisadas.
-- [ ] LinkedIn atualizado.
-- [ ] Profile README criado.
-- [ ] Projetos realmente concluídos fixados.
-- [ ] Nenhum dado pessoal ou segredo publicado.
+A criação do README de perfil é complementar ao desafio técnico e não representa correção de vulnerabilidades do mini-REX.
