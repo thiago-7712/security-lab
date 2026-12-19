@@ -63,3 +63,8 @@ Cada entrada deve registrar data, escopo, comandos/testes ou checks observados, 
 - A execução analisou 20 commits e aproximadamente 114,84 KB; resultado: zero achados.
 - CI, Code Quality, Dependency Audit e CodeQL também passaram no push final da `main`.
 - O relatório `docs/gitleaks-report.md` foi atualizado para registrar a primeira e a segunda varreduras válidas, com a segunda como resultado mais recente.
+
+## 18/12/2026 — Terceira varredura Gitleaks após merge do PR #6
+- A execução https://github.com/thiago-7712/security-lab/actions/runs/50417387825 concluiu com sucesso.
+- Foram examinados 22 commits e aproximadamente 122,63 KB; resultado: zero achados.
+- Atualizado o relatório para manter as três execuções válidas como histórico, com a terceira como resultado mais recente.

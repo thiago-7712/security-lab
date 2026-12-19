@@ -23,7 +23,7 @@ O repositório registra uma análise educacional e independente de uma implement
 | Workflows complementares | Integrados à `main` |
 | Atualizações Dependabot | PRs #1 e #2 integrados após checks aprovados |
 | Sanitização do histórico público | Branches públicas reconstruídas |
-| Gitleaks — histórico completo | 20 commits analisados; 0 achados |
+| Gitleaks — histórico completo | 22 commits analisados; 0 achados |
 | Proteção da branch principal | Ativa; `main` protegida, mas sem checks obrigatórios configurados |
 
 ### Evidências reproduzidas
@@ -106,7 +106,7 @@ Estado observado na baseline inicial: 7 testes originais aprovados e 1 teste adv
 - Dependency Audit: `pip-audit` em pull requests, pushes na `main`, agenda semanal e execução manual.
 - GitHub CodeQL: análise estática de segurança para Python.
 - Code Quality: Ruff e cobertura informativa da baseline.
-- Gitleaks History Audit: executa em cada push para `main` e também manualmente. A varredura mais recente analisou 20 commits (aprox. 114,84 KB) e encontrou 0 segredos; veja docs/gitleaks-report.md.
+- Gitleaks History Audit: executa em cada push para `main` e também manualmente. A varredura mais recente analisou 22 commits (aprox. 122,63 KB) e encontrou 0 segredos; veja docs/gitleaks-report.md.
 - Dependabot: atualizações semanais; PRs #1 (`cryptography`) e #2 (`pytest`) foram integrados após CI, auditoria de dependências, qualidade e CodeQL aprovados.
 - A Dependency Review Action foi testada, mas removida após HTTP 403 na API Dependency Graph; `pip-audit` continua como controle de dependências em pull requests.
 
