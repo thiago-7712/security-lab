@@ -34,3 +34,9 @@ Cada entrada deve registrar data, escopo, comandos/testes ou checks observados, 
 - O workflow foi alterado para executar diretamente o CLI Gitleaks em container, usando o modo Git e `fetch-depth: 0`, sem limitar o scan ao diff do push.
 - O relatório é gerado com redaction, lido apenas para obter a contagem agregada e removido no job; não são publicados valores nem detalhes dos achados.
 - A nova execução full-history está pendente.
+
+## 18/12/2026 — Correção do contexto Git no container Gitleaks
+- A execução via CLI em container falhou antes de concluir porque o Git considerou o workspace um diretório não seguro (mensagem genérica `stderr is not empty`).
+- O workflow agora injeta `safe.directory=/github/workspace` via variáveis de configuração Git para o container.
+- A etapa de resumo só publica a contagem agregada se o scanner terminar com sucesso; em caso de falha de execução, não publica `0` como se fosse resultado válido.
+- O comando usa `--redact` e `--exit-code 0`; uma etapa separada falha o job se a contagem reportada for maior que zero.

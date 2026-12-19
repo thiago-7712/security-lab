@@ -27,23 +27,46 @@ jobs:
       - name: Run Gitleaks against all reachable Git history
         id: gitleaks
         uses: docker://ghcr.io/gitleaks/gitleaks:v8.24.3
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: /github/workspace
         with:
-          args: git --redact --log-level error --report-format json --report-path /github/workspace/gitleaks-report.json /github/workspace
+          args: git --redact --log-level debug --exit-code 0 --report-format json --report-path /github/workspace/gitleaks-report.json /github/workspace
 
       - name: Publish aggregate result only
+        id: summary
         if: always()
         shell: bash
+        env:
+          SCAN_OUTCOME: ${{ steps.gitleaks.outcome }}
         run: |
-          if [ -f gitleaks-report.json ]; then
-            python - <<'PY'
+          if [ "$SCAN_OUTCOME" != "success" ]; then
+            echo "Gitleaks scan did not complete; no result is available."
+            rm -f gitleaks-report.json
+            exit 0
+          fi
+          if [ ! -f gitleaks-report.json ]; then
+            echo "Gitleaks report missing; scan result is invalid."
+            exit 1
+          fi
+          python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           from pathlib import Path
 
           report = json.loads(Path("gitleaks-report.json").read_text(encoding="utf-8"))
           count = len(report) if isinstance(report, list) else len(report.get("findings", []))
+          print(f"findings={count}")
           print(f"Gitleaks findings: {count}")
           PY
-            rm -f gitleaks-report.json
-          else
-            echo "Gitleaks did not produce a report; inspect the scan step."
+          rm -f gitleaks-report.json
+
+      - name: Fail when secrets are detected
+        if: steps.gitleaks.outcome == 'success'
+        env:
+          FINDINGS: ${{ steps.summary.outputs.findings }}
+        run: |
+          if [ "${FINDINGS:-0}" -gt 0 ]; then
+            echo "Gitleaks detected one or more findings. Details were not printed."
+            exit 1
           fi
