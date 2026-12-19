@@ -50,15 +50,16 @@ jobs:
             echo "Gitleaks report missing; scan result is invalid."
             exit 1
           fi
-          python - <<'PY' >> "$GITHUB_OUTPUT"
+          COUNT=$(python - <<'PY'
           import json
           from pathlib import Path
-
           report = json.loads(Path("gitleaks-report.json").read_text(encoding="utf-8"))
           count = len(report) if isinstance(report, list) else len(report.get("findings", []))
-          print(f"findings={count}")
-          print(f"Gitleaks findings: {count}")
+          print(count)
           PY
+          )
+          echo "findings=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "Gitleaks findings: $COUNT"
           rm -f gitleaks-report.json
 
       - name: Fail when secrets are detected
