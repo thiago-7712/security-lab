@@ -22,7 +22,9 @@ O repositório registra uma análise educacional e independente de uma implement
 | Correções da Fase 2 | Ainda não iniciadas |
 | Workflows complementares | Integrados à `main` |
 | Atualizações Dependabot | PRs #1 e #2 integrados após checks aprovados |
-| Proteção efetiva da branch principal | Não comprovada; ruleset sem alvo de inclusão e sem checks obrigatórios |
+| Sanitização do histórico público | Branches públicas reconstruídas |
+| Gitleaks — histórico completo | 6 commits analisados; 0 achados |
+| Proteção da branch principal | Ativa; `main` protegida, mas sem checks obrigatórios configurados |
 
 ### Evidências reproduzidas
 
@@ -104,11 +106,11 @@ Estado observado na baseline inicial: 7 testes originais aprovados e 1 teste adv
 - Dependency Audit: `pip-audit` em pull requests, pushes na `main`, agenda semanal e execução manual.
 - GitHub CodeQL: análise estática de segurança para Python.
 - Code Quality: Ruff e cobertura informativa da baseline.
-- Gitleaks History Audit: executa em cada push para `main` e também manualmente; a primeira varredura pós-reescrita do histórico está pendente.
+- Gitleaks History Audit: executa em cada push para `main` e também manualmente. Primeira varredura pós-reconstrução analisou 6 commits e encontrou 0 segredos.
 - Dependabot: atualizações semanais; PRs #1 (`cryptography`) e #2 (`pytest`) foram integrados após CI, auditoria de dependências, qualidade e CodeQL aprovados.
 - A Dependency Review Action foi testada, mas removida após HTTP 403 na API Dependency Graph; `pip-audit` continua como controle de dependências em pull requests.
 
-O PR #3 foi integrado por squash. O ruleset `protect-main` está ativo, mas o GitHub não lista `main` como branch protegida: o alvo do ruleset está sem padrão de inclusão e não há checks obrigatórios selecionados. O histórico público foi reconstruído em uma raiz com o snapshot original de código e um segundo commit com o estado atual sanitizado; clones antigos devem ser descartados e recriados. Consulte [estado completo](docs/project-status.md), [sanitização](docs/sanitization.md) e [hardening do GitHub](docs/github-hardening.md).
+O PR #4 integrou a correção do scanner. O ruleset `protect-main` está ativo e o GitHub confirma `main` como protegida; a lista de checks obrigatórios ainda está vazia. O histórico público das branches foi reconstruído; clones antigos devem ser descartados e recriados. Consulte [estado completo](docs/project-status.md), [resultado do Gitleaks](docs/gitleaks-report.md), [sanitização](docs/sanitization.md) e [hardening do GitHub](docs/github-hardening.md).
 
 ## Roadmap
 
