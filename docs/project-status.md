@@ -25,6 +25,7 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 - PR #1 Dependabot: `cryptography>=51.0.1` — integrado após CI e `pip-audit` aprovados.
 - PR #2 Dependabot: `pytest>=9.2.0` — integrado após reconciliar conflito; CI, `pip-audit`, Code Quality e CodeQL passaram.
 - PR #4: correção do workflow Gitleaks integrada após CI, Dependency Audit, Code Quality e CodeQL aprovados.
+- PR #5: atualização documental do resultado Gitleaks, da sanitização, da proteção de `main` e da privacidade dos metadados de autoria — integrado.
 - `requirements.txt` na `main`: `cryptography>=51.0.1` e `pytest>=9.2.0`.
 - Workflows ativos: CI, CodeQL, Dependency Audit, Code Quality e Gitleaks History Audit.
 - Dependency Review Action foi removida após HTTP 403 no Dependency Graph; `pip-audit` permanece como auditoria de dependências em PRs.
@@ -48,8 +49,8 @@ Evidências:
 
 ## Resultado Gitleaks — execução válida
 - Data: 18/12/2026.
-- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50416252571
-- Histórico analisado: 6 commits, aproximadamente 76,32 KB.
+- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50416998637
+- Histórico analisado na execução mais recente: 20 commits, aproximadamente 114,84 KB.
 - Achados: 0.
 - Resultado: job concluído com sucesso.
 - Relatório: [docs/gitleaks-report.md](gitleaks-report.md).
@@ -73,7 +74,7 @@ Evidências:
 ## Histórico e limites da sanitização
 - Histórico alcançável pelas branches públicas reconstruído com raiz de código original sem documentos e identificadores antigos, seguido pelo snapshot público sanitizado e commits posteriores de hardening.
 - Branches públicas foram realinhadas; clones antigos devem ser descartados e recriados.
-- Gitleaks analisou as refs e o histórico baixados pelo workflow com `fetch-depth: 0`; não detectou segredos nos 6 commits examinados.
+- Gitleaks analisou as refs e o histórico baixados pelo workflow com `fetch-depth: 0`; a execução mais recente examinou 20 commits e não detectou segredos.
 - Refs internas de PRs integrados, caches e clones antigos podem conservar objetos antigos. A integração não permite apagar refs internas ou solicitar coleta de objetos. Não declarar remoção global garantida.
 
 ## Prioridades

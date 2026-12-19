@@ -52,7 +52,7 @@ Essas funções são configurações do GitHub, não arquivos YAML de Actions. A
 
 ## Gitleaks e histórico Git
 
-A história alcançável pelas branches públicas foi reconstruída em commits sanitizados. A execução válida do Gitleaks em 18/12/2026 analisou 6 commits (aproximadamente 76,32 KB), encontrou 0 segredos e concluiu com sucesso. [Abrir execução](https://github.com/thiago-7712/security-lab/actions/runs/50416252571).
+A história alcançável pelas branches públicas foi reconstruída em commits sanitizados. Duas execuções válidas do Gitleaks concluíram sem achados: a inicial analisou 6 commits; a mais recente, após o PR #5, analisou 20 commits (aproximadamente 114,84 KB). [Abrir execução mais recente](https://github.com/thiago-7712/security-lab/actions/runs/50416998637).
 
 O workflow usa:
 - `fetch-depth: 0`;

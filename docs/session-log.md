@@ -56,3 +56,10 @@ Cada entrada deve registrar data, escopo, comandos/testes ou checks observados, 
 - A integração disponível não expõe campos author/committer customizados para reescrever essa informação nos commits existentes.
 - Para commits futuros, habilitar Settings → Emails → Keep my email addresses private e configurar o Git local para usar o endereço `noreply` fornecido pelo GitHub. Commits antigos mantêm o e-mail anterior, mesmo após alterar a preferência.
 - A mudança dos metadados históricos exigiria nova reescrita do histórico com ferramenta/credencial que permita definir author e committer; não foi executada por esta integração.
+
+## 18/12/2026 — Segunda varredura Gitleaks após atualização documental
+- Após o merge do PR #5, o push para `main` disparou novamente todos os workflows.
+- Gitleaks History Audit concluiu com sucesso na execução https://github.com/thiago-7712/security-lab/actions/runs/50416998637.
+- A execução analisou 20 commits e aproximadamente 114,84 KB; resultado: zero achados.
+- CI, Code Quality, Dependency Audit e CodeQL também passaram no push final da `main`.
+- O relatório `docs/gitleaks-report.md` foi atualizado para registrar a primeira e a segunda varreduras válidas, com a segunda como resultado mais recente.
