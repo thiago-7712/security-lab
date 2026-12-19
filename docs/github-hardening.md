@@ -38,7 +38,7 @@ A GitHub Dependency Review Action foi testada, mas retornou HTTP 403 ao consulta
 
 O PR #4 integrou a correção da execução de Gitleaks no container. CI (Python 3.12/3.13/3.14), Dependency Audit, Code Quality e CodeQL passaram no PR.
 
-Após o merge, o push para `main` executou CI, Code Quality, Dependency Audit e Gitleaks com sucesso. CodeQL estava em execução na última consulta.
+Após o merge, o push para `main` executou CI, Code Quality, Dependency Audit, Gitleaks e CodeQL com sucesso.
 
 ## Configurações nativas de segurança
 
