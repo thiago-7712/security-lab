@@ -1,6 +1,15 @@
 # Relatório de Segurança — Execution Authority Security Lab
 
-> Preliminar — Fase 1 (Reconhecimento). Atualizado em 18/12/2026.
+`Relatório parcial — Fase 1 concluída documentalmente; Fases 2 e 3 pendentes. Atualizado em 18/12/2026.`
+
+## Progresso estimado
+
+**31% de conclusão do desafio** (estimativa de andamento, não previsão de nota). Pesos internos: Fase 1 25% × 100%; Fase 2 45% × 5%; Fase 3 20% × 0%; entrega/apresentação 10% × 40%. Total ponderado: aproximadamente 31,25%.
+
+- Fase 1: leitura, modelo de ameaças e catálogo de dez questões (dois problemas reproduzidos e oito candidatos por inspeção) documentados.
+- Fase 2: SEC-001 possui teste permanente; SEC-002 foi reproduzido manualmente, mas ainda não possui teste permanente; correções ainda não iniciadas.
+- Fase 3: nenhum dos quatro tópicos foi concluído; o enunciado exige pelo menos três e ADR-001 ainda não existe.
+- A apresentação/portfólio e o hardening do GitHub são complementares; não substituem as correções técnicas.
 
 ## Resumo executivo
 A análise inicial encontrou duas falhas reproduzíveis:
@@ -122,8 +131,8 @@ A execução inicial válida analisou 6 commits e encontrou zero achados. Após 
 
 | Métrica | Resultado |
 |---|---:|
-| Commits examinados | 22 |
-| Volume | Aproximadamente 122,63 KB |
+| Commits examinados | 24 |
+| Volume | Aproximadamente 127,72 KB |
 | Achados de segredo | **0** |
 | Job | Sucesso |
 
@@ -140,11 +149,25 @@ O ruleset `protect-main` está ativo e inclui `~DEFAULT_BRANCH`. A API confirma 
 A revisão dos objetos Git identificou que os commits criados por operações web da integração usam o e-mail de autoria configurado na conta GitHub. Esse endereço fica visível nos metadados públicos dos commits; não aparece no conteúdo dos arquivos e não foi sinalizado pelo Gitleaks, que é um scanner de segredos e não de dados pessoais.
 
 Para novos commits, habilitar **Settings → Emails → Keep my email addresses private** e configurar o Git local para usar o endereço `noreply` fornecido pelo GitHub. Os commits anteriores mantêm o e-mail usado originalmente. A integração atual não permite definir author/committer customizados na criação de commits; a alteração dos metadados históricos exige reescrita adicional por uma ferramenta que suporte esses campos. Referência: https://docs.github.com/en/account-and-profile/concepts/email-addresses.
+### Checks do push após o PR #7 (execuções verificadas)
+
+| Workflow | Execução | Resultado |
+|---|---|---|
+| CI — pytest original em Python 3.12/3.13/3.14 | [50417760369](https://github.com/thiago-7712/security-lab/actions/runs/50417760369) | Sucesso |
+| CodeQL | [50417760329](https://github.com/thiago-7712/security-lab/actions/runs/50417760329) | Sucesso |
+| Code Quality — Ruff e cobertura baseline | [50417760319](https://github.com/thiago-7712/security-lab/actions/runs/50417760319) | Sucesso |
+| Dependency Audit — pip-audit | [50417760309](https://github.com/thiago-7712/security-lab/actions/runs/50417760309) | Sucesso |
+| Gitleaks History Audit | [50417760229](https://github.com/thiago-7712/security-lab/actions/runs/50417760229) | Sucesso |
+
+**Limite:** a CI executou somente os sete testes originais, não toda a suíte adversarial. O sucesso dos workflows não representa correção de SEC-001/SEC-002.
+
 ### Controles nativos ainda não verificados
 
 Secret Scanning, Push Protection, Dependabot alerts/security updates e Dependency Graph precisam ser conferidos em Settings → Code security and analysis. A integração não confirmou o estado. `pip-audit` segue como controle automatizado de dependências.
 
 ## Histórico
+
+| 18/12/2026 | Fase 1 documentada como concluída; percentual estimado de 31%; Gitleaks atualizado para 24 commits/0 achados; README de perfil publicado em repositório separado. |
 
 | Data | Atualização |
 |---|---|
