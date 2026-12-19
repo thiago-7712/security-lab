@@ -22,8 +22,8 @@ Os hashes antigos foram substituídos nas referências de branches públicas. Cl
 ## Verificação do conteúdo e do histórico
 - A branch atual foi revisada à procura de nomes e identificadores específicos do contexto de origem.
 - O histórico alcançável pelas branches públicas foi reconstruído.
-- O Gitleaks executou com checkout completo (`fetch-depth: 0`). A execução mais recente examinou 20 commits e aproximadamente 114,84 KB.
-- Resultado mais recente: 0 achados de segredo; job concluído com sucesso em 18/12/2026. Evidência: [execução Gitleaks](https://github.com/thiago-7712/security-lab/actions/runs/50416998637) e [relatório agregado](gitleaks-report.md).
+- O Gitleaks executou com checkout completo (`fetch-depth: 0`). A execução mais recente examinou 22 commits e aproximadamente 122,63 KB.
+- Resultado mais recente: 0 achados de segredo; job concluído com sucesso em 18/12/2026. Evidência: [execução Gitleaks](https://github.com/thiago-7712/security-lab/actions/runs/50417387825) e [relatório agregado](gitleaks-report.md).
 - Secret Scanning, Push Protection e alertas do Dependabot ainda precisam ser verificados nas configurações nativas do GitHub.
 
 ## Limites da remoção

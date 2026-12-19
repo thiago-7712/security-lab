@@ -122,12 +122,12 @@ A execução inicial válida analisou 6 commits e encontrou zero achados. Após 
 
 | Métrica | Resultado |
 |---|---:|
-| Commits examinados | 20 |
-| Volume | Aproximadamente 114,84 KB |
+| Commits examinados | 22 |
+| Volume | Aproximadamente 122,63 KB |
 | Achados de segredo | **0** |
 | Job | Sucesso |
 
-Evidência: [execução Gitleaks History Audit](https://github.com/thiago-7712/security-lab/actions/runs/50416998637). O workflow usou redaction, apagou o relatório detalhado durante o job e publicou apenas a contagem agregada.
+Evidência: [execução Gitleaks History Audit](https://github.com/thiago-7712/security-lab/actions/runs/50417387825). O workflow usou redaction, apagou o relatório detalhado durante o job e publicou apenas a contagem agregada.
 
 **Interpretação e limite:** não foram detectados padrões de segredos no histórico e nas refs que foram baixados pelo workflow. Gitleaks é um scanner de segredos; não detecta necessariamente nomes de organizações, contatos, arquitetura confidencial ou autorização para publicar documentos. Refs internas de PRs já integrados, caches e clones antigos podem conservar objetos anteriores fora do histórico baixado. Clones antigos devem ser descartados e recriados. A reconstrução das branches públicas não garante coleta imediata dos objetos internos do GitHub.
 
