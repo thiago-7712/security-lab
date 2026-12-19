@@ -28,3 +28,9 @@ Cada entrada deve registrar data, escopo, comandos/testes ou checks observados, 
 - O workflow Gitleaks foi configurado para executar em todo push para `main`, com histórico completo, além de acionamento manual. Comentários, artefatos e sumário de achados permanecem desativados.
 - Resultado do Gitleaks: pendente até conclusão do job disparado pelo push. Registrar somente status e contagem agregada, sem copiar valores detectados para documentação pública.
 
+
+## 18/12/2026 — Ajuste do Gitleaks para full-history
+- A tentativa inicial com Gitleaks Action em evento de push falhou antes de concluir porque o force-push invalidou o SHA anterior usado no range de comparação; o scanner reportou somente uma varredura parcial sem achados, portanto isso não foi considerado um resultado completo.
+- O workflow foi alterado para executar diretamente o CLI Gitleaks em container, usando o modo Git e `fetch-depth: 0`, sem limitar o scan ao diff do push.
+- O relatório é gerado com redaction, lido apenas para obter a contagem agregada e removido no job; não são publicados valores nem detalhes dos achados.
+- A nova execução full-history está pendente.

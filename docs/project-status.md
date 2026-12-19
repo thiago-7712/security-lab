@@ -53,7 +53,7 @@ Avaliar a separação entre proposta, decisão, recibo assinado, execução e co
 ## Histórico e Gitleaks
 - O histórico alcançável pelas branches públicas foi reconstruído em dois commits: raiz com o snapshot do código original sem o enunciado/identificadores; commit filho com o estado atual sanitizado.
 - As branches públicas foram realinhadas ao estado novo. Clones antigos precisam ser descartados e recriados.
-- Gitleaks usa `fetch-depth: 0` e roda em cada push para `main` e por acionamento manual; primeira execução pós-reescrita pendente.
+- Gitleaks usa `fetch-depth: 0` e `gitleaks git` em container para analisar o histórico completo; somente a contagem agregada é exibida. A primeira tentativa pós-reescrita falhou antes de concluir por um range de push inválido; o workflow foi ajustado para CLI completo e nova execução está pendente.
 - Refs internas de PRs integrados e objetos não alcançáveis podem permanecer retidos pelo GitHub até coleta interna; integração não permite editá-los ou solicitar GC.
 
 ## Prioridades

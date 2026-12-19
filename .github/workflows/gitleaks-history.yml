@@ -23,10 +23,27 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Scan Git history with Gitleaks
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_COMMENTS: "false"
-          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
-          GITLEAKS_ENABLE_SUMMARY: "false"
+
+      - name: Run Gitleaks against all reachable Git history
+        id: gitleaks
+        uses: docker://ghcr.io/gitleaks/gitleaks:v8.24.3
+        with:
+          args: git --redact --log-level error --report-format json --report-path /github/workspace/gitleaks-report.json /github/workspace
+
+      - name: Publish aggregate result only
+        if: always()
+        shell: bash
+        run: |
+          if [ -f gitleaks-report.json ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("gitleaks-report.json").read_text(encoding="utf-8"))
+          count = len(report) if isinstance(report, list) else len(report.get("findings", []))
+          print(f"Gitleaks findings: {count}")
+          PY
+            rm -f gitleaks-report.json
+          else
+            echo "Gitleaks did not produce a report; inspect the scan step."
+          fi
