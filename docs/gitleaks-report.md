@@ -3,22 +3,22 @@
 **Última atualização:** 18/12/2026
 **Workflow:** Gitleaks History Audit
 
-## Execução mais recente validada
+## Validação pós-PR #8
 
-- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50417760229
+- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50426719399
 - Branch: `main`
-- Commit examinado: `f8532c970c69a43b059ad9488bb8d4d37c5cfc41`
+- Commit examinado: `395bbc6c4aff0131c4e9f415fb82b7441419dc8a`
 - Job: `Scan complete Git history`
 - CLI: Gitleaks v8.24.3, modo Git, checkout completo (`fetch-depth: 0`).
 
 | Métrica | Resultado |
 |---|---:|
-| Commits examinados | **24** |
-| Volume examinado | **127.723 bytes (aprox. 127,72 KB)** |
+| Commits examinados | **39** |
+| Volume examinado | **197.195 bytes (aprox. 197,20 KB)** |
 | Achados de segredo | **0** |
 | Resultado do scanner/job | **Sucesso** |
 
-O log da execução registra “24 commits scanned”, “scanned ~127723 bytes”, “no leaks found” e “Gitleaks findings: 0”. O relatório detalhado foi usado apenas para obter a contagem agregada e removido durante o job. Nenhum valor de achado foi publicado.
+O log da execução registra “39 commits scanned”, “scanned ~197195 bytes”, “no leaks found” e “Gitleaks findings: 0”. O relatório detalhado foi usado apenas para obter a contagem agregada e removido durante o job. Nenhum valor de achado foi publicado.
 
 ## Histórico de execuções válidas
 
@@ -27,7 +27,10 @@ O log da execução registra “24 commits scanned”, “scanned ~127723 bytes�
 | https://github.com/thiago-7712/security-lab/actions/runs/50416252571 | 6 | ~76,32 KB | 0 | Sucesso |
 | https://github.com/thiago-7712/security-lab/actions/runs/50416998637 | 20 | ~114,84 KB | 0 | Sucesso |
 | https://github.com/thiago-7712/security-lab/actions/runs/50417387825 | 22 | ~122,63 KB | 0 | Sucesso |
-| https://github.com/thiago-7712/security-lab/actions/runs/50417760229 | **24** | **~127,72 KB** | **0** | **Sucesso** |
+| https://github.com/thiago-7712/security-lab/actions/runs/50417760229 | 24 | ~127,72 KB | 0 | Sucesso |
+| https://github.com/thiago-7712/security-lab/actions/runs/50426719399 | **39 refs/commits** | **~197,20 KB** | **0** | **Sucesso** |
+
+A contagem de 39 não representa apenas a cadeia linear de commits da `main`: o comando analisa todas as refs locais alcançáveis no checkout, inclusive branches ainda presentes no remoto.
 
 ## Interpretação
 

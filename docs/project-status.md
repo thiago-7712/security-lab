@@ -84,8 +84,8 @@ Detalhes, cenários, severidades preliminares e testes pendentes: [docs/findings
 
 ## GitHub, hardening e histórico
 
-- Branch atual principal verificada: `main`, commit `f8532c970c69a43b059ad9488bb8d4d37c5cfc41` (estado observado antes desta atualização documental).
-- PRs documentais #5, #6 e #7 integrados; sem PRs abertos na consulta.
+- Branch atual principal verificada: `main`, commit `395bbc6c4aff0131c4e9f415fb82b7441419dc8a` (após o merge do PR #8).
+- PRs documentais #5, #6, #7 e #8 integrados; sem PRs abertos na consulta anterior à abertura desta atualização documental.
 - Ruleset `protect-main` ativo; `main` protegida. Exige PR, resolução de conversas e histórico linear, mas `required_status_checks` continua vazio.
 - Secret Scanning, Push Protection, Dependabot alerts/security updates e Dependency Graph: estado não confirmado pela integração.
 - Dependency Review Action foi removida após HTTP 403; isso não demonstra vulnerabilidade. `pip-audit` permanece no workflow.
@@ -93,21 +93,21 @@ Detalhes, cenários, severidades preliminares e testes pendentes: [docs/findings
 
 ### Gitleaks — resultado mais recente validado
 
-- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50417760229
-- Histórico analisado: **24 commits**, aproximadamente **127,72 KB**.
+- Execução: https://github.com/thiago-7712/security-lab/actions/runs/50426719399
+- Histórico analisado: **39 commits/refs alcançáveis**, aproximadamente **197,20 KB**.
 - Resultado: **0 achados**, job concluído com sucesso.
 - O relatório detalhado foi usado apenas localmente para contar achados e removido; o job publica a contagem agregada.
 - Limite: o scan cobre o histórico/ref alcançável baixado pelo workflow, não garante remoção de refs internas, caches ou clones antigos. Gitleaks detecta padrões de segredos, não dados pessoais ou autorização para divulgação.
 
-### Workflows no último push para main verificado
+### Workflows no push após o merge do PR #8
 
 | Controle | Execução | Resultado |
 |---|---|---|
-| CI — pytest 3.12, 3.13 e 3.14 (baseline original) | [50417760369](https://github.com/thiago-7712/security-lab/actions/runs/50417760369) | Sucesso |
-| CodeQL — Analyze Python | [50417760329](https://github.com/thiago-7712/security-lab/actions/runs/50417760329) | Sucesso |
-| Code Quality — Ruff e cobertura baseline | [50417760319](https://github.com/thiago-7712/security-lab/actions/runs/50417760319) | Sucesso |
-| Dependency Audit — pip-audit | [50417760309](https://github.com/thiago-7712/security-lab/actions/runs/50417760309) | Sucesso |
-| Gitleaks History Audit | [50417760229](https://github.com/thiago-7712/security-lab/actions/runs/50417760229) | Sucesso |
+| CI — pytest 3.12, 3.13 e 3.14 (baseline original) | [50426719419](https://github.com/thiago-7712/security-lab/actions/runs/50426719419) | Sucesso |
+| CodeQL — Analyze Python | [50426719412](https://github.com/thiago-7712/security-lab/actions/runs/50426719412) | Sucesso |
+| Code Quality — Ruff e cobertura baseline | [50426719425](https://github.com/thiago-7712/security-lab/actions/runs/50426719425) | Sucesso |
+| Dependency Audit — pip-audit | [50426719364](https://github.com/thiago-7712/security-lab/actions/runs/50426719364) | Sucesso |
+| Gitleaks History Audit | [50426719399](https://github.com/thiago-7712/security-lab/actions/runs/50426719399) | Sucesso |
 
 **Atenção:** sucesso da CI significa que os sete testes originais da baseline passaram. Não significa que os ataques já foram corrigidos ou que a suíte adversarial completa passou.
 

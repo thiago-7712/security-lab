@@ -85,3 +85,13 @@ Cada entrada deve registrar data, escopo, comandos/testes ou checks observados, 
 
 ## Atualização documental desta sessão
 Esta revisão atualiza o estado canônico, o README técnico, o relatório, o registro de achados, o modelo de ameaças, o relatório Gitleaks e a documentação do perfil. As mudanças serão integradas por Pull Request, respeitando a proteção de `main`.
+
+
+## 18/12/2026 — Pós-merge do PR #8 e verificação final de Actions
+- PR #8 foi integrado por squash; merge commit: `395bbc6c4aff0131c4e9f415fb82b7441419dc8a`.
+- O PR alterou somente documentação: README, relatório, status do projeto, registro de achados, modelo de ameaças, relatório Gitleaks, documentação do perfil e este log. Nenhum código de aplicação, teste ou workflow foi alterado.
+- Após o merge, todos os workflows do push para `main` concluíram com sucesso: CI (pytest original em Python 3.12/3.13/3.14), CodeQL, Ruff/Code Quality, `pip-audit` e Gitleaks History Audit.
+- Execução Gitleaks pós-merge: https://github.com/thiago-7712/security-lab/actions/runs/50426719399. Resultado: 39 commits/refs alcançáveis, aproximadamente 197,20 KB, zero achados.
+- O workflow usa `git log --all`; a contagem considera commits alcançáveis pelas refs baixadas, incluindo branches ainda presentes, e não apenas a cadeia linear de `main`.
+- Limite da CI permanece: pytest executa somente os sete testes originais. A aprovação dos workflows não significa que SEC-001/SEC-002 foram corrigidos nem que a suíte adversarial esteja completa.
+- O percentual estimado do desafio permanece em 31%; o merge foi documental, sem alteração das vulnerabilidades do mini-REX.
