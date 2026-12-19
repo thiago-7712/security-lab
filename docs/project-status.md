@@ -90,3 +90,10 @@ Evidências:
 - Nunca invente uma correção, teste verde, merge, configuração ou alerta.
 - Nunca publique dados internos, credenciais, tokens, chaves, contatos ou identificadores de infraestrutura.
 - Não execute force-push ou reescrita de histórico sem backup e confirmação explícita; não tente simular uma limpeza removendo apenas arquivos da branch atual.
+
+## Privacidade dos metadados de autoria
+- Os commits criados pela integração foram publicados com o e-mail de autoria configurado na conta GitHub. O endereço fica visível nos metadados dos commits, mesmo sem aparecer nos arquivos.
+- Gitleaks não detecta essa classe de dado pessoal; a varredura de 0 achados se refere a padrões de segredos.
+- Para novos commits, habilitar Settings → Emails → Keep my email addresses private e configurar `git config user.email` com o endereço `noreply` fornecido pelo GitHub.
+- Commits anteriores mantêm o endereço utilizado originalmente. A integração não permite definir author/committer customizados para reescrever os commits existentes; portanto, essa exposição permanece pendente de reescrita manual apropriada.
+- Referência oficial: https://docs.github.com/en/account-and-profile/concepts/email-addresses.
