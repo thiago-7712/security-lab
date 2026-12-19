@@ -153,11 +153,11 @@ Para novos commits, habilitar **Settings → Emails → Keep my email addresses 
 
 | Workflow | Execução | Resultado |
 |---|---|---|
-| CI — pytest original em Python 3.12/3.13/3.14 | [50417760369](https://github.com/thiago-7712/security-lab/actions/runs/50417760369) | Sucesso |
-| CodeQL | [50417760329](https://github.com/thiago-7712/security-lab/actions/runs/50417760329) | Sucesso |
-| Code Quality — Ruff e cobertura baseline | [50417760319](https://github.com/thiago-7712/security-lab/actions/runs/50417760319) | Sucesso |
-| Dependency Audit — pip-audit | [50417760309](https://github.com/thiago-7712/security-lab/actions/runs/50417760309) | Sucesso |
-| Gitleaks History Audit | [50417760229](https://github.com/thiago-7712/security-lab/actions/runs/50417760229) | Sucesso |
+| CI — pytest original em Python 3.12/3.13/3.14 | [50426719419](https://github.com/thiago-7712/security-lab/actions/runs/50426719419) | Sucesso |
+| CodeQL | [50426719412](https://github.com/thiago-7712/security-lab/actions/runs/50426719412) | Sucesso |
+| Code Quality — Ruff e cobertura baseline | [50426719425](https://github.com/thiago-7712/security-lab/actions/runs/50426719425) | Sucesso |
+| Dependency Audit — pip-audit | [50426719364](https://github.com/thiago-7712/security-lab/actions/runs/50426719364) | Sucesso |
+| Gitleaks History Audit | [50426719399](https://github.com/thiago-7712/security-lab/actions/runs/50426719399) | Sucesso |
 
 **Limite:** a CI executou somente os sete testes originais, não toda a suíte adversarial. O sucesso dos workflows não representa correção de SEC-001/SEC-002.
 
