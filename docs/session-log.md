@@ -68,3 +68,20 @@ Cada entrada deve registrar data, escopo, comandos/testes ou checks observados, 
 - A execução https://github.com/thiago-7712/security-lab/actions/runs/50417387825 concluiu com sucesso.
 - Foram examinados 22 commits e aproximadamente 122,63 KB; resultado: zero achados.
 - Atualizado o relatório para manter as três execuções válidas como histórico, com a terceira como resultado mais recente.
+
+
+## 18/12/2026 — Revisão consolidada, percentual e perfil público
+- Reconsultada a branch `main`; estado observado antes desta atualização documental: commit `f8532c970c69a43b059ad9488bb8d4d37c5cfc41`, sem Pull Requests abertos.
+- Verificada a execução mais recente do Gitleaks após o PR #7: https://github.com/thiago-7712/security-lab/actions/runs/50417760229. O job examinou 24 commits (aprox. 127,72 KB), informou “no leaks found” e publicou 0 achados agregados.
+- Verificados no mesmo push: CI (pytest original em Python 3.12/3.13/3.14), CodeQL, Ruff/Code Quality, `pip-audit` e Gitleaks — todos com conclusão success.
+- Limite importante da CI: os três jobs pytest executaram somente os sete testes originais; não executaram a suíte adversarial completa. O arquivo `tests/test_ataques.py` contém atualmente apenas o teste SEC-001, que falha intencionalmente enquanto a falha existir.
+- SEC-001 permanece reproduzido no teste permanente. SEC-002 foi reproduzido manualmente no laboratório, mas ainda precisa de teste pytest permanente. H-003 a H-010 permanecem como candidatos por inspeção, sem testes de confirmação.
+- Reorganizado o plano por fase. Fase 1 marcada concluída documentalmente após a revisão do código/políticas, modelo de ameaças e catálogo de problemas com localização, cenário e severidade preliminar.
+- Registrada estimativa interna de andamento de 31%: Fase 1 (25% de peso, 100%); Fase 2 (45% de peso, 5%); Fase 3 (20% de peso, 0%); entrega/apresentação (10% de peso, 40%). É uma medida de andamento, não previsão de nota nem garantia de aprovação.
+- Perfil público: README profissional publicado em https://github.com/thiago-7712/Thiago-7712. O commit foi verificado com endereço GitHub `noreply`, evidenciando que a preferência de privacidade do e-mail já está aplicada para novos commits.
+- Os metadados históricos antigos em `security-lab` não são reescritos pela alteração da preferência; a limitação já está documentada.
+- A apresentação pública do GitHub é um entregável de portfólio complementar e não aumenta o percentual técnico do desafio.
+- Próximas etapas: testes de todos os achados, pelo menos quatro correções obrigatórias (incluindo assinatura e dinheiro), suíte completa na CI, pelo menos três desafios avançados, ADR-001, relatório final/apresentação e mnemônica de revisão após a conclusão técnica.
+
+## Atualização documental desta sessão
+Esta revisão atualiza o estado canônico, o README técnico, o relatório, o registro de achados, o modelo de ameaças, o relatório Gitleaks e a documentação do perfil. As mudanças serão integradas por Pull Request, respeitando a proteção de `main`.
