@@ -5,7 +5,7 @@
 ## Achados reproduzidos
 
 ### SEC-001 — Chave pública do recibo não é ancorada em fonte confiável
-- **Local:** `minirex/receipt.py:44-50`.
+- **Local:** `minirex/receipt.py:40-46`.
 - **Severidade preliminar:** Alta.
 - **Estado:** reproduzido por teste adversarial permanente; vulnerabilidade aberta.
 - **Cenário:** um recibo inicialmente DENY é alterado para ALLOW, assinado com uma chave Ed25519 criada pelo atacante e atualizado com a chave pública correspondente.
@@ -14,7 +14,7 @@
 - **Correção necessária:** ancorar a chave pública em configuração/fonte confiável ou mecanismo de rotação confiável, e testar rejeição da chave do atacante.
 
 ### SEC-002 — A chave Pix não participa do hash da ação
-- **Local:** `minirex/receipt.py:17-19` e `minirex/pep.py:19-27`.
+- **Local:** `minirex/receipt.py:19-21` e `minirex/pep.py:21-27`.
 - **Severidade preliminar:** Alta.
 - **Estado:** reproduzido manualmente no laboratório; ainda sem teste pytest permanente.
 - **Cenário:** emitir recibo para `chave-original`, trocar apenas `pix_key` na proposta entregue ao PEP e executar.
@@ -28,8 +28,8 @@ Os itens abaixo têm base em leitura do código e cenários concretos, mas ainda
 
 | ID | Local | Cenário de abuso a testar | Severidade preliminar | Justificativa |
 |---|---|---|---|---|
-| H-003 | `minirex/domain.py:14-17` | Enviar valores com frações que não são representadas exatamente em ponto flutuante (por exemplo, valores que resultem em centavos ligeiramente abaixo do inteiro esperado). | Média | `float()` seguido de `int()` pode truncar centavos e alterar o valor autorizado/executado. |
-| H-004 | `minirex/domain.py:14-30`; `minirex/pdp.py:5-18` | Enviar `0`, valor negativo ou campos obrigatórios vazios; verificar se a política ainda retorna ALLOW. | Média | O fluxo visível não impõe explicitamente valor estritamente positivo nem validação semântica completa antes da decisão. |
+| H-003 | `minirex/domain.py:15-17` | Enviar valores com frações que não são representadas exatamente em ponto flutuante (por exemplo, valores que resultem em centavos ligeiramente abaixo do inteiro esperado). | Média | `float()` seguido de `int()` pode truncar centavos e alterar o valor autorizado/executado. |
+| H-004 | `minirex/domain.py:19-30`; `minirex/pdp.py:5-18` | Enviar `0`, valor negativo ou campos obrigatórios vazios; verificar se a política ainda retorna ALLOW. | Média | O fluxo visível não impõe explicitamente valor estritamente positivo nem validação semântica completa antes da decisão. |
 | H-005 | `minirex/policy.py:6-11`; `minirex/pdp.py:5-18` | Remover o arquivo de política ou fornecer JSON inválido; observar a decisão para beneficiário e valor fora dos limites esperados. | Alta | O loader retorna dicionário vazio em erro; com política vazia, as condições do PDP podem deixar de restringir a proposta e resultar em ALLOW. |
 | H-006 | `minirex/webhook.py:8-17` | Remover `MINIREX_WEBHOOK_TOKEN` e enviar evento CONFIRMED sem token válido. | Alta | A comparação só ocorre quando o token esperado existe; ausência da configuração pode desativar a autenticação. |
 | H-007 | `minirex/pep.py:12-28` | Executar simultaneamente, em duas threads, o mesmo recibo válido antes que qualquer chamada o marque como usado. | Alta | O check de replay, o efeito externo e a inclusão no conjunto não formam uma operação atômica; há janela para corrida. |
