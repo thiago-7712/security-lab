@@ -82,8 +82,8 @@ Premissa: o modelo pode propor, mas não concede autoridade. O PEP deve executar
 | ID | Local | Hipótese | Evidência necessária |
 |---|---|---|---|
 | H-003 | `domain.py:15-17` | `float` e `int()` podem imprecisar/truncar valores monetários | Casos com casas decimais excedentes e fronteiras |
-| H-004 | `domain.py:21-29`, `pdp.py` | Zero, negativos e campos inválidos podem ser aceitos | Testes de parse e decisão |
-| H-005 | `policy.py:7-11`, `pdp.py` | Política ausente/inválida pode causar fail-open | Arquivo ausente/JSON inválido e proposta fora do limite |
+| H-004 | `domain.py:19-28`, `pdp.py` | Zero, negativos e campos inválidos podem ser aceitos | Testes de parse e decisão |
+| H-005 | `policy.py:6-10`, `pdp.py` | Política ausente/inválida pode causar fail-open | Arquivo ausente/JSON inválido e proposta fora do limite |
 | H-006 | `webhook.py:10-13` | Token ausente desativa autenticação | Teste com variável de ambiente removida |
 | H-007 | `pep.py:24-28` | Check-and-set de replay pode sofrer corrida | Teste com threads e mesmo recibo |
 | H-008 | `pep.py:11,24-28` | Estado de replay em memória se perde em nova instância | Repetição entre instâncias PEP |
